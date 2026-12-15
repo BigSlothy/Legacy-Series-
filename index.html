@@ -12,9 +12,12 @@
 <meta name="theme-color" content="#0A0C0E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
+    /* fonts: change these two lines (and the Google Fonts link above) to restyle every letter on the site */
+    --font-display:'Oxanium',sans-serif;
+    --font-body:'Chakra Petch',sans-serif;
     --ink:#0A0C0E; --panel:#14181D; --panel-2:#1B2028;
     --steel-line:#3A4350; --paper:#ECE9E2; --paper-dim:#A8AEB8;
     --red:#D8342A; --amber:#E8A33D;
@@ -23,7 +26,7 @@
   *{box-sizing:border-box;}
   body{
     margin:0; background:var(--ink); color:var(--paper);
-    font-family:'Inter',sans-serif;
+    font-family:var(--font-body);
     padding: max(28px, env(safe-area-inset-top)) 20px max(40px, env(safe-area-inset-bottom));
     min-height:100%;
   }
@@ -32,14 +35,46 @@
 
   .view-toggle{
     max-width:860px; margin:0 auto 20px; display:flex; background:var(--panel);
-    border:1px solid var(--steel-line); border-radius:6px; padding:3px;
+    border:1px solid var(--steel-line); border-radius:6px; padding:3px; flex-direction:column; gap:3px;
   }
+  .vt-top{ display:flex; justify-content:center; }
+  .vt-top .vt-btn{ flex:0 1 300px; padding:11px 10px; font-size:14px; }
+  .vt-rest{ display:flex; }
+  .rec-row{ cursor:pointer; }
+  .rec-row:hover td{ background:rgba(255,255,255,.045); }
+  .rec-row:focus-visible{ outline:2px solid var(--amber); outline-offset:-2px; }
+  .rec-go{ width:30px; text-align:right; color:var(--amber); font-size:22px; line-height:1; }
+  tr.rec-top td{ background:rgba(232,163,61,.12); }
+  .rec-pick{ max-width:1180px; margin:0 auto 14px; }
+  .rec-pick label{ font-family:var(--font-display); font-weight:700; letter-spacing:1px; font-size:13px; color:var(--paper-dim); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .rec-pick select{ background:var(--panel); color:var(--paper); border:1px solid var(--steel-line); border-radius:6px; padding:9px 12px; font:inherit; font-weight:600; font-size:14px; max-width:100%; }
+  .hist-menu{ max-width:900px; margin:0 auto 24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+  .hist-card{ text-align:left; cursor:pointer; background:var(--panel); border:1px solid var(--steel-line); border-radius:8px; padding:18px 20px; color:var(--paper); display:flex; flex-direction:column; gap:4px; font:inherit; }
+  .hist-card:hover{ border-color:var(--amber); }
+  .hist-card .hc-t{ font-family:var(--font-display); font-weight:700; font-size:20px; letter-spacing:.4px; }
+  .hist-card .hc-d{ font-size:13px; color:var(--paper-dim); line-height:1.4; }
+  .hist-page{ max-width:1180px; margin:0 auto; }
+  .team-dot{ display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:7px; vertical-align:-1px; }
+  .hist-teams{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; margin-bottom:24px; }
+  .hist-team{ background:var(--panel); border:1px solid var(--steel-line); border-left:5px solid #888; border-radius:8px; padding:14px 16px; }
+  .hist-team .ht-name{ font-family:var(--font-display); font-weight:700; font-size:20px; }
+  .hist-team .ht-stats{ font-size:13px; color:var(--paper-dim); margin:3px 0 10px; }
+  .hist-team.past{ opacity:.78; }
+  .team-tag{ display:inline-block; margin-left:8px; font-family:var(--font-display); font-weight:700; font-size:10.5px; letter-spacing:1.2px; border:1px solid var(--steel-line); color:var(--paper-dim); border-radius:3px; padding:1px 6px; vertical-align:3px; }
+  .team-tag.on{ border-color:var(--amber); color:var(--amber); }
+  .hist-team .ht-btns{ display:flex; gap:14px; }
+  .hist-team .ht-btns .back-link{ margin-bottom:0; }
+  .rc-card{ max-width:820px; margin:0 auto 12px; background:var(--panel); border:1px solid var(--steel-line); border-radius:8px; padding:14px 18px; }
+  .rc-date{ font-family:var(--font-display); font-weight:700; letter-spacing:1px; font-size:12px; color:var(--amber); }
+  .rc-title{ font-family:var(--font-display); font-weight:700; font-size:19px; margin:2px 0 6px; }
+  .rc-text{ font-size:13.5px; line-height:1.6; color:var(--paper-dim); white-space:pre-line; }
+  @media (max-width:560px){ .view-toggle .vt-rest{ flex-wrap:wrap; } .view-toggle .vt-rest .vt-btn{ flex:1 1 calc(50% - 2px); } .view-toggle .vt-rest .vt-btn.vt-dash{ flex:1 1 100%; } }
   .vt-btn{
     flex:1; border:none; background:none; cursor:pointer; padding:9px 10px; border-radius:4px;
-    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:13px; letter-spacing:.3px; color:var(--paper-dim);
+    font-family:var(--font-display); font-weight:700; font-size:13px; letter-spacing:.3px; color:var(--paper-dim);
   }
   .vt-btn.active{ background:var(--amber); color:#0b0d10; }
-  .vt-btn:nth-child(4){ flex:2.2; }
+  .vt-rest .vt-btn.vt-dash{ flex:2.2; }
   .vt-btn{ min-width:0; }
   @media (max-width:380px){ .vt-btn{ padding:9px 3px; font-size:12px; letter-spacing:0; } }
 
@@ -47,12 +82,12 @@
   .team-top{ display:flex; align-items:center; gap:14px; padding:22px 22px 14px; position:relative; }
   .team-badge{
     flex:0 0 auto; width:56px; height:56px; border-radius:8px; display:flex; align-items:center; justify-content:center;
-    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:22px; color:#0b0d10; letter-spacing:.5px;
+    font-family:var(--font-display); font-weight:700; font-size:22px; color:#0b0d10; letter-spacing:.5px;
   }
-  .team-name{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:22px; letter-spacing:.3px; line-height:1.1; }
+  .team-name{ font-family:var(--font-display); font-weight:700; font-size:22px; letter-spacing:.3px; line-height:1.1; }
   .team-sub{ color:var(--paper-dim); font-size:12px; margin-top:4px; }
   .team-pos{ margin-left:auto; text-align:right; flex:0 0 auto; }
-  .team-pos .v{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:26px; line-height:1; }
+  .team-pos .v{ font-family:var(--font-display); font-weight:700; font-size:26px; line-height:1; }
   .team-pos .l{ font-size:9px; letter-spacing:.5px; color:var(--paper-dim); margin-top:3px; }
   .roster{ margin:0 22px 18px; }
   .roster-row{
@@ -60,10 +95,10 @@
     cursor:pointer; font-size:12.5px;
   }
   .roster-row:hover .r-name{ color:var(--amber); }
-  .roster-row .r-num{ font-family:'Rajdhani',sans-serif; font-weight:700; width:30px; color:var(--paper-dim); }
-  .roster-row .r-name{ flex:1; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:14px; }
+  .roster-row .r-num{ font-family:var(--font-display); font-weight:700; width:30px; color:var(--paper-dim); }
+  .roster-row .r-name{ flex:1; font-family:var(--font-display); font-weight:700; font-size:14px; }
   .roster-row .r-pos{ color:var(--paper-dim); font-size:11.5px; }
-  .roster-row .r-pts{ font-family:'Rajdhani',sans-serif; font-weight:700; width:52px; text-align:right; }
+  .roster-row .r-pts{ font-family:var(--font-display); font-weight:700; width:52px; text-align:right; }
 
   .team-list{ max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:18px; }
   .team-row{
@@ -100,12 +135,12 @@
     box-shadow:0 18px 40px -10px rgba(0,0,0,.7);
   }
   .driver-menu .dm-title{
-    padding:10px 14px; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:13px;
+    padding:10px 14px; font-family:var(--font-display); font-weight:700; font-size:13px;
     letter-spacing:.3px; color:var(--paper-dim); border-bottom:1px solid var(--steel-line);
   }
   .driver-menu button{
     display:block; width:100%; text-align:left; background:none; border:none; cursor:pointer;
-    color:var(--paper); font-family:'Inter',sans-serif; font-size:13px; padding:11px 14px;
+    color:var(--paper); font-family:var(--font-body); font-size:13px; padding:11px 14px;
   }
   .driver-menu button:hover{ background:var(--panel); color:var(--amber); }
   .driver-menu button + button{ border-top:1px solid var(--steel-line); }
@@ -117,10 +152,24 @@
   tr.row-hl td{ background:rgba(232,163,61,.16); box-shadow:inset 0 2px 0 var(--amber), inset 0 -2px 0 var(--amber); }
   tr.row-hl td:first-child{ box-shadow:inset 4px 0 0 var(--amber), inset 0 2px 0 var(--amber), inset 0 -2px 0 var(--amber); }
   .season-actions{ margin-top:16px; }
+  .rules-jumps{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:0 0 22px; }
+  .rules-jump{ background:var(--panel); border:1px solid var(--steel-line); border-radius:999px; padding:6px 14px; color:var(--paper-dim); cursor:pointer; font-family:var(--font-display); font-weight:700; font-size:13px; letter-spacing:.4px; }
+  .rules-jump:hover{ border-color:var(--amber); color:var(--paper); }
+  details.rules-group{ scroll-margin-top:16px; }
+  details.rules-group > summary.hist-h{ cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  details.rules-group > summary.hist-h::-webkit-details-marker{ display:none; }
+  details.rules-group > summary.hist-h::after{ content:'\25BE'; color:var(--amber); }
+  details.rules-group:not([open]) > summary.hist-h::after{ content:'\25B8'; }
+  .rule-item{ display:grid; grid-template-columns:190px 1fr; gap:6px 18px; padding:11px 0; border-top:1px solid var(--steel-line); }
+  .rule-item:first-of-type{ border-top:0; }
+  .rule-item .ri-t{ font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:.3px; color:var(--paper); }
+  .rule-item .ri-d{ font-size:13.5px; line-height:1.6; color:var(--paper-dim); }
+  .rule-item .ri-d b{ color:var(--paper); }
+  @media (max-width:640px){ .rule-item{ grid-template-columns:1fr; } }
   .rules-card{ background:var(--panel); border:1px solid var(--steel-line); border-radius:8px; padding:18px 22px; margin-bottom:22px; font-size:13.5px; line-height:1.6; color:var(--paper-dim); }
   .rules-card p{ margin:0 0 10px; }
   .rules-card b{ color:var(--paper); }
-  .rules-card h3{ font-family:'Rajdhani',sans-serif; font-size:14px; letter-spacing:.8px; color:var(--paper); margin:16px 0 6px; }
+  .rules-card h3{ font-family:var(--font-display); font-size:14px; letter-spacing:.8px; color:var(--paper); margin:16px 0 6px; }
   .rules-page .mini-table{ font-size:13.5px; }
 
   .drivers-wrap{
@@ -130,7 +179,7 @@
   .drivers-table{ width:100%; border-collapse:collapse; white-space:nowrap; font-size:13px; }
   .drivers-table th, .drivers-table td{ padding:12px 14px; text-align:left; border-bottom:1px solid var(--steel-line); }
   .drivers-table thead th{
-    background:var(--panel-2); color:var(--paper-dim); font-family:'Rajdhani',sans-serif;
+    background:var(--panel-2); color:var(--paper-dim); font-family:var(--font-display);
     font-weight:700; font-size:11px; letter-spacing:.6px; text-transform:uppercase;
   }
   .drivers-table tr.grp th{ border-bottom:1px solid var(--steel-line); }
@@ -138,36 +187,36 @@
     text-align:center; color:var(--amber); font-size:17px; font-weight:700; letter-spacing:1.5px; padding:14px;
   }
   .drivers-table tbody tr:hover{ background:rgba(255,255,255,.03); }
-  .drivers-table td{ font-family:'Rajdhani',sans-serif; font-weight:600; font-size:15px; }
+  .drivers-table td{ font-family:var(--font-display); font-weight:600; font-size:15px; }
   .drivers-table .c-sep{ border-left:1px solid var(--steel-line); }
   .drivers-table .c-pts{ font-weight:700; color:var(--amber); }
   .pos-wrap{ display:inline-flex; align-items:center; gap:8px; }
   .pos-wrap b{ font-size:16px; min-width:20px; }
   .name-link{
     background:none; border:none; padding:0; cursor:pointer; text-align:left;
-    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:16px; color:var(--paper);
+    font-family:var(--font-display); font-weight:700; font-size:16px; color:var(--paper);
     text-decoration:underline; text-decoration-color:var(--steel-line); text-underline-offset:4px;
   }
   .name-link:hover{ color:var(--amber); text-decoration-color:var(--amber); }
   .name-link .n-num{ color:var(--paper-dim); font-weight:600; margin-right:2px; }
-  .n-tier{ font-family:'Inter',sans-serif; font-size:10px; letter-spacing:.7px; margin-top:3px; font-weight:600; }
+  .n-tier{ font-family:var(--font-body); font-size:10px; letter-spacing:.7px; margin-top:3px; font-weight:600; }
   .team-link{ font-size:14px; }
   .team-detail{ max-width:1180px; margin:0 auto; }
-  .c-team{ font-family:'Inter',sans-serif; font-size:12.5px; line-height:1.35; }
-  .c-team b{ font-family:'Rajdhani',sans-serif; font-size:14px; }
+  .c-team{ font-family:var(--font-body); font-size:12.5px; line-height:1.35; }
+  .c-team b{ font-family:var(--font-display); font-size:14px; }
   .c-team div{ color:var(--paper-dim); font-weight:400; }
 
   .hist-sub{ text-align:center; color:var(--paper-dim); font-size:13px; margin:-6px 0 22px; }
   .hist-h{
-    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:15px; letter-spacing:1.2px;
+    font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:1.2px;
     color:var(--paper); border-left:4px solid var(--amber); padding:2px 0 2px 12px; margin:6px 0 14px;
   }
   .totals-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:12px; margin-bottom:28px; }
   .tot{ background:var(--panel); border:1px solid var(--steel-line); border-radius:6px; padding:16px 10px; text-align:center; }
-  .tot .n{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:28px; color:var(--amber); line-height:1.1; }
+  .tot .n{ font-family:var(--font-display); font-weight:700; font-size:28px; color:var(--amber); line-height:1.1; }
   .tot .l{ font-size:11px; letter-spacing:.4px; color:var(--paper-dim); margin-top:5px; }
-  .n-status{ font-family:'Inter',sans-serif; font-size:10.5px; color:var(--paper-dim); margin-top:3px; font-weight:500; }
-  .plain-name{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:16px; }
+  .n-status{ font-family:var(--font-body); font-size:10.5px; color:var(--paper-dim); margin-top:3px; font-weight:500; }
+  .plain-name{ font-family:var(--font-display); font-weight:700; font-size:16px; }
   .plain-name .n-num{ color:var(--paper-dim); font-weight:600; }
   .drivers-table td.c-award{ white-space:normal; min-width:150px; }
   .drivers-table td.c-award .chip{ font-size:11.5px; padding:3px 7px; }
@@ -177,23 +226,23 @@
   .dash-sub{ text-align:center; color:var(--paper-dim); font-size:13px; line-height:1.5; margin:-6px auto 22px; max-width:680px; }
   .pool-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:26px; }
   .dash-table .c-final{ font-weight:700; color:var(--paper); }
-  .dash-table td small{ display:block; font-family:'Inter',sans-serif; font-size:10.5px; color:var(--paper-dim); font-weight:500; }
+  .dash-table td small{ display:block; font-family:var(--font-body); font-size:10.5px; color:var(--paper-dim); font-weight:500; }
   .neg{ color:#E5694D; } .pos{ color:#3EA66B; }
   .pos-badge{
     display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%;
-    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:13px; color:#101214;
+    font-family:var(--font-display); font-weight:700; font-size:13px; color:#101214;
   }
   .clean-pill{
-    display:inline-block; padding:2px 10px; border-radius:999px; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:13px;
+    display:inline-block; padding:2px 10px; border-radius:999px; font-family:var(--font-display); font-weight:700; font-size:13px;
     background:#F4E7D3; color:#6a3d12;
   }
   .clean-pill.p1{ background:#D8F3EA; color:#0e5a43; }
-  .mult{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:12.5px; margin-right:6px; color:var(--paper-dim); }
+  .mult{ font-family:var(--font-display); font-weight:700; font-size:12.5px; margin-right:6px; color:var(--paper-dim); }
   .mult.m0{ color:var(--paper-dim); } .mult.m2{ color:var(--amber); } .mult.m4{ color:#E5694D; }
   .rules-box{ margin-top:26px; border:1px solid var(--steel-line); border-radius:6px; background:var(--panel); }
-  .rules-box > summary{ padding:14px 16px; cursor:pointer; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:15px; letter-spacing:.5px; }
+  .rules-box > summary{ padding:14px 16px; cursor:pointer; font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:.5px; }
   .rules-body{ padding:0 18px 18px; font-size:13px; line-height:1.6; color:var(--paper-dim); }
-  .rules-body h3{ font-family:'Rajdhani',sans-serif; font-size:14px; letter-spacing:.8px; color:var(--paper); margin:16px 0 6px; }
+  .rules-body h3{ font-family:var(--font-display); font-size:14px; letter-spacing:.8px; color:var(--paper); margin:16px 0 6px; }
   .rules-cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
   .mini-table{ border-collapse:collapse; font-size:12.5px; }
   .mini-table td{ padding:4px 16px 4px 0; border-bottom:1px solid var(--steel-line); }
@@ -201,7 +250,7 @@
 
   .cutoff{ display:flex; align-items:center; gap:14px; margin:26px 0 8px; }
   .cutoff::before, .cutoff::after{ content:''; flex:1; border-top:2px dashed #E5694D; }
-  .cutoff span{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:15px; letter-spacing:2px; color:#E5694D; }
+  .cutoff span{ font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:2px; color:#E5694D; }
   .cutoff-sub{ text-align:center; color:var(--paper-dim); font-size:12.5px; margin:0 0 14px; }
   .pos-badge.out{ background:var(--panel-2); color:var(--paper-dim); border:1px solid var(--steel-line); }
 
@@ -210,13 +259,13 @@
   .cutoff.in span{ color:#3EA66B; }
 
   .name-line{ display:flex; align-items:center; gap:10px; }
-  .rank-tag{ display:inline-flex; align-items:center; gap:4px; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:11.5px; letter-spacing:.6px; text-transform:uppercase; }
+  .rank-tag{ display:inline-flex; align-items:center; gap:4px; font-family:var(--font-display); font-weight:700; font-size:11.5px; letter-spacing:.6px; text-transform:uppercase; }
   .rank-tag .gem-sm{ width:14px; height:14px; }
 
   .totals-flex{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-right:14px; }
   .dash-btn{
     flex:0 0 auto; border:none; cursor:pointer; background:var(--amber); color:#0b0d10; border-radius:5px; padding:10px 14px;
-    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:13px; letter-spacing:.4px; white-space:nowrap;
+    font-family:var(--font-display); font-weight:700; font-size:13px; letter-spacing:.4px; white-space:nowrap;
   }
   .dash-btn:hover{ filter:brightness(1.08); }
   .dash-tiles{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
@@ -227,7 +276,7 @@
 
   .list-header{ max-width:1180px; margin:0 auto 18px; text-align:center; }
   .list-header h1{
-    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:24px; letter-spacing:.5px;
+    font-family:var(--font-display); font-weight:700; font-size:24px; letter-spacing:.5px;
     margin:0; color:var(--paper);
   }
   .legend{
@@ -236,13 +285,13 @@
     display:flex; flex-wrap:wrap; justify-content:center; gap:14px 22px;
   }
   .legend-item{ display:flex; align-items:center; gap:6px; }
-  .legend-item span:first-of-type{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:13px; letter-spacing:.3px; }
-  .legend-range{ font-family:'Inter',sans-serif; font-size:11.5px; color:var(--paper-dim); }
+  .legend-item span:first-of-type{ font-family:var(--font-display); font-weight:700; font-size:13px; letter-spacing:.3px; }
+  .legend-range{ font-family:var(--font-body); font-size:11.5px; color:var(--paper-dim); }
 
   .controls{ max-width:1180px; margin:0 auto 20px; display:flex; justify-content:flex-end; position:relative; }
   .sort-btn{
     display:flex; align-items:center; gap:8px;
-    font-family:'Rajdhani',sans-serif; font-weight:600; font-size:13px; letter-spacing:.4px; color:var(--paper);
+    font-family:var(--font-display); font-weight:600; font-size:13px; letter-spacing:.4px; color:var(--paper);
     background:var(--panel); border:1px solid var(--steel-line); border-radius:5px;
     padding:9px 14px; cursor:pointer;
   }
@@ -257,7 +306,7 @@
   .sort-menu.open{ display:block; }
   .sort-menu button{
     display:block; width:100%; text-align:left; background:none; border:none;
-    color:var(--paper); font-family:'Inter',sans-serif; font-size:13px;
+    color:var(--paper); font-family:var(--font-body); font-size:13px;
     padding:10px 14px; cursor:pointer;
   }
   .sort-menu button:hover{ background:var(--panel); color:var(--amber); }
@@ -289,16 +338,16 @@
   .number-plate{
     flex:0 0 auto; width:56px; height:56px; border-radius:50%;
     border:3px solid var(--paper); display:flex; align-items:center; justify-content:center;
-    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:22px; color:var(--paper);
+    font-family:var(--font-display); font-weight:700; font-size:22px; color:var(--paper);
     background:radial-gradient(circle at 30% 25%, #262b32, #14171b);
   }
   .id{flex:1; min-width:0;}
-  .id .name{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:22px; letter-spacing:.3px; line-height:1.1;}
+  .id .name{font-family:var(--font-display); font-weight:700; font-size:22px; letter-spacing:.3px; line-height:1.1;}
 
   .ratings{flex:0 0 auto; text-align:right;}
   .ratings .row{margin-bottom:6px;}
   .ratings .row:last-child{margin-bottom:0;}
-  .ratings .v{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:16px; color:var(--paper); line-height:1;}
+  .ratings .v{font-family:var(--font-display); font-weight:700; font-size:16px; color:var(--paper); line-height:1;}
   .ratings .l{font-size:9px; color:var(--paper-dim); letter-spacing:.5px; margin-top:2px;}
 
   .subhead{ margin:0 22px 18px; padding-bottom:14px; border-bottom:1px solid var(--steel-line); }
@@ -314,7 +363,7 @@
   .rank .gem{flex:0 0 auto; width:30px; height:30px;}
   .rank .gem polygon{stroke:rgba(0,0,0,.25); stroke-width:1;}
   .rank .rtext{flex:1; min-width:0;}
-  .rank .tier{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:15px; letter-spacing:.5px;}
+  .rank .tier{font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:.5px;}
   .rank .pos{font-size:11px; color:var(--paper-dim); margin-top:1px;}
 
   .headline{
@@ -323,13 +372,13 @@
     display:grid; grid-template-columns:repeat(3,1fr); text-align:center;
   }
   .headline div + div{border-left:1px solid var(--steel-line);}
-  .headline .n{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:26px;}
+  .headline .n{font-family:var(--font-display); font-weight:700; font-size:26px;}
   .headline .l{font-size:10.5px; color:var(--paper-dim); margin-top:2px;}
 
   .stats{ margin:0 22px 18px; display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
   .stat{ display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--steel-line); }
   .stat .l{font-size:11.5px; color:var(--paper-dim);}
-  .stat .v{font-family:'Rajdhani',sans-serif; font-weight:600; font-size:15px;}
+  .stat .v{font-family:var(--font-display); font-weight:600; font-size:15px;}
   .stat .v.hot{color:var(--red);}
   .stat .v.good{color:#3EA66B;}
 
@@ -338,7 +387,7 @@
   .section .empty{ font-size:12.5px; color:var(--paper-dim); font-style:italic; }
   .chips{ display:flex; flex-wrap:wrap; gap:6px; }
   .chip{
-    font-family:'Rajdhani',sans-serif; font-weight:600; font-size:12.5px;
+    font-family:var(--font-display); font-weight:600; font-size:12.5px;
     padding:5px 10px; border-radius:3px; background:var(--amber); color:#241a08;
   }
   .chip.green{ background:#3EA66B; color:#06210f; }
@@ -352,17 +401,17 @@
   }
   .gem-sm{ width:16px; height:16px; flex:0 0 auto; }
   .gem-sm polygon{ stroke:rgba(0,0,0,.25); stroke-width:1; }
-  .rank-chip-name{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:12.5px; letter-spacing:.3px; }
-  .rank-chip-count{ font-family:'Rajdhani',sans-serif; font-weight:600; font-size:12.5px; color:var(--paper-dim); }
+  .rank-chip-name{ font-family:var(--font-display); font-weight:700; font-size:12.5px; letter-spacing:.3px; }
+  .rank-chip-count{ font-family:var(--font-display); font-weight:600; font-size:12.5px; color:var(--paper-dim); }
 
   .foot{
     margin-top:22px; padding:14px 22px; border-top:1px solid var(--steel-line);
-    font-family:'Rajdhani',sans-serif; letter-spacing:1.5px; font-size:11px; color:var(--paper-dim); text-align:center;
+    font-family:var(--font-display); letter-spacing:1.5px; font-size:11px; color:var(--paper-dim); text-align:center;
   }
 
   .log-btn{
     display:block; width:100%; text-align:center; text-decoration:none; border:none; cursor:pointer;
-    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:14px; letter-spacing:.5px;
+    font-family:var(--font-display); font-weight:700; font-size:14px; letter-spacing:.5px;
     color:#0b0d10; background:var(--amber); border-radius:5px; padding:11px 14px;
   }
   .log-btn:hover{ filter:brightness(1.08); }
@@ -376,7 +425,7 @@
   }
   .year-acc > summary{
     padding:14px 16px; cursor:pointer; list-style:none;
-    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:16px; letter-spacing:.3px;
+    font-family:var(--font-display); font-weight:700; font-size:16px; letter-spacing:.3px;
     display:flex; align-items:center; gap:10px;
   }
   .year-acc > summary::-webkit-details-marker{ display:none; }
@@ -387,7 +436,7 @@
   .season-acc{ border:1px solid var(--steel-line); border-radius:5px; margin-top:10px; overflow:hidden; background:var(--panel); }
   .season-acc > summary{
     padding:10px 14px; cursor:pointer; list-style:none;
-    font-family:'Rajdhani',sans-serif; font-weight:600; font-size:13px; letter-spacing:.3px; color:var(--paper-dim);
+    font-family:var(--font-display); font-weight:600; font-size:13px; letter-spacing:.3px; color:var(--paper-dim);
     display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px;
   }
   .season-acc > summary::-webkit-details-marker{ display:none; }
@@ -410,30 +459,30 @@
   .log-table th, .log-table td{ padding:7px 12px; text-align:left; border-bottom:1px solid var(--steel-line); }
   .log-table th{
     position:sticky; top:0; background:var(--panel-2); color:var(--paper-dim);
-    font-family:'Rajdhani',sans-serif; font-weight:600; font-size:10.5px; letter-spacing:.4px; text-transform:uppercase;
+    font-family:var(--font-display); font-weight:600; font-size:10.5px; letter-spacing:.4px; text-transform:uppercase;
     z-index:1;
   }
-  .log-table td{ font-family:'Rajdhani',sans-serif; font-weight:600; }
+  .log-table td{ font-family:var(--font-display); font-weight:600; }
   .log-table tr:nth-child(even){ background:rgba(255,255,255,.02); }
   .log-table tr.dnf td{ color:var(--red); }
   .log-table tr.totals-row td{ padding:0; background:var(--panel-2); border-bottom:none; }
   .season-totals{
     display:flex; flex-direction:column; gap:5px; padding:11px 14px;
-    font-family:'Inter',sans-serif; font-size:11.5px; color:var(--paper-dim); white-space:normal;
+    font-family:var(--font-body); font-size:11.5px; color:var(--paper-dim); white-space:normal;
   }
-  .season-totals b{ font-family:'Rajdhani',sans-serif; font-weight:700; color:var(--paper); }
+  .season-totals b{ font-family:var(--font-display); font-weight:700; color:var(--paper); }
   .season-totals .award-yes{ color:var(--amber); font-weight:600; }
   .season-totals .award-no{ font-style:italic; }
   .back-link{
     display:inline-flex; align-items:center; gap:6px; margin-bottom:16px;
-    font-family:'Rajdhani',sans-serif; font-weight:600; font-size:13px; letter-spacing:.4px;
+    font-family:var(--font-display); font-weight:600; font-size:13px; letter-spacing:.4px;
     color:var(--paper-dim); background:none; border:none; cursor:pointer; padding:0;
   }
   .back-link:hover{ color:var(--amber); }
   .back-row{ display:flex; gap:18px; margin-bottom:16px; }
   .back-row .back-link{ margin-bottom:0; }
   .page-title{ text-align:center; margin:0 auto 20px; max-width:420px; }
-  .page-title h1{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:18px; margin:0 0 4px; letter-spacing:.3px; }
+  .page-title h1{ font-family:var(--font-display); font-weight:700; font-size:18px; margin:0 0 4px; letter-spacing:.3px; }
   .page-title p{ margin:0; font-size:11px; letter-spacing:.5px; color:var(--paper-dim); }
 
   @media (prefers-reduced-motion: no-preference){
@@ -442,7 +491,7 @@
   }
 
   .empty-state{ max-width:640px; margin:30px auto; text-align:center; padding:34px 26px; border:1px dashed var(--steel-line); border-radius:8px; background:var(--panel); }
-  .empty-state h2{ font-family:'Rajdhani',sans-serif; font-size:22px; margin:0 0 10px; }
+  .empty-state h2{ font-family:var(--font-display); font-size:22px; margin:0 0 10px; }
   .empty-state p{ color:var(--paper-dim); font-size:14px; line-height:1.6; margin:0; }
   .inline-link{ color:var(--amber); text-decoration:underline; text-underline-offset:3px; }
   .site-foot{ max-width:1180px; margin:40px auto 0; text-align:center; font-size:12px; color:var(--paper-dim); }
@@ -450,7 +499,7 @@
   .season-pick{ text-align:center; margin:-6px 0 18px; }
   .season-select{
     background:var(--panel); color:var(--paper); border:1px solid var(--steel-line); border-radius:5px;
-    padding:9px 12px; font-family:'Inter',sans-serif; font-size:13px;
+    padding:9px 12px; font-family:var(--font-body); font-size:13px;
   }
 
   .hub-hero{ max-width:1180px; margin:0 auto 18px; padding:18px 22px 16px; border:1px solid var(--steel-line); border-radius:8px;
@@ -463,23 +512,23 @@
   .hh-main{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:28px; align-items:center; }
   .hh-main.solo{ grid-template-columns:1fr; }
   .hh-next{ border-left:1px solid var(--steel-line); padding-left:26px; }
-  .hn-label{ font-family:'Rajdhani',sans-serif; font-weight:700; letter-spacing:2px; font-size:12px; color:var(--amber); }
-  .hn-track{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:26px; line-height:1.1; margin:3px 0 4px; }
+  .hn-label{ font-family:var(--font-display); font-weight:700; letter-spacing:2px; font-size:12px; color:var(--amber); }
+  .hn-track{ font-family:var(--font-display); font-weight:700; font-size:26px; line-height:1.1; margin:3px 0 4px; }
   .hn-meta{ font-size:13px; color:var(--paper-dim); }
   .ss{ display:flex; align-items:center; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid var(--steel-line); }
-  .ss-label{ flex:0 0 auto; font-family:'Rajdhani',sans-serif; font-weight:700; letter-spacing:2px; font-size:12px; color:var(--paper-dim); }
+  .ss-label{ flex:0 0 auto; font-family:var(--font-display); font-weight:700; letter-spacing:2px; font-size:12px; color:var(--paper-dim); }
   .ss-scroll{ position:relative; display:flex; gap:8px; overflow-x:auto; flex:1; min-width:0; padding-bottom:4px; scrollbar-width:thin; }
   .ss-scroll.fade-l{ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px); mask-image:linear-gradient(90deg,transparent 0,#000 24px); }
   .ss-chip{ flex:0 0 auto; display:flex; align-items:baseline; gap:7px; border:1px solid var(--steel-line); border-radius:6px; padding:5px 10px; background:var(--panel-2); white-space:nowrap; font-size:13px; }
-  .ss-chip .ssc-d{ font-family:'Rajdhani',sans-serif; font-weight:700; color:var(--paper-dim); }
+  .ss-chip .ssc-d{ font-family:var(--font-display); font-weight:700; color:var(--paper-dim); }
   .ss-chip .ssc-t{ color:var(--paper); font-weight:600; }
   .ss-chip.done{ opacity:.5; }
   .ss-chip.done .ssc-t::after{ content:" \2713"; }
   .ss-chip.next{ border-color:var(--amber); background:rgba(232,163,61,.14); }
   .ss-chip.next .ssc-d{ color:var(--amber); }
   @media (max-width:760px){ .hh-main{ grid-template-columns:1fr; gap:14px; } .hh-next{ border-left:0; border-top:1px solid var(--steel-line); padding:12px 0 0; } .ss{ flex-direction:column; align-items:stretch; gap:8px; } }
-  .hub-kicker{ font-family:'Rajdhani',sans-serif; font-weight:700; letter-spacing:2px; font-size:13px; color:var(--amber); text-transform:uppercase; }
-  .hub-hero h1{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:34px; letter-spacing:.5px; margin:2px 0 10px; line-height:1.05; }
+  .hub-kicker{ font-family:var(--font-display); font-weight:700; letter-spacing:2px; font-size:13px; color:var(--amber); text-transform:uppercase; }
+  .hub-hero h1{ font-family:var(--font-display); font-weight:700; font-size:34px; letter-spacing:.5px; margin:2px 0 10px; line-height:1.05; }
   .hub-progress{ height:8px; background:var(--panel); border:1px solid var(--steel-line); border-radius:999px; overflow:hidden; }
   .hub-bar{ height:100%; background:linear-gradient(90deg,var(--amber),#F5C26B); border-radius:999px; }
   .hub-sub{ color:var(--paper-dim); font-size:13px; margin-top:10px; line-height:1.5; }
@@ -490,53 +539,53 @@
   .hub-tile:active{ border-color:var(--amber); }
   .ht-icon{ flex:0 0 auto; width:36px; height:36px; border-radius:8px; background:var(--panel-2); display:flex; align-items:center; justify-content:center; font-size:18px; }
   .ht-body{ flex:1; min-width:0; }
-  .ht-title{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:17px; letter-spacing:.3px; }
+  .ht-title{ font-family:var(--font-display); font-weight:700; font-size:17px; letter-spacing:.3px; }
   .ht-desc{ color:var(--paper-dim); font-size:12.5px; line-height:1.4; margin-top:1px; }
   .ht-desc b{ color:var(--amber); font-weight:600; }
   .ht-arrow{ color:var(--amber); font-size:20px; }
   .hub-find{ max-width:1180px; margin:0 auto 6px; text-align:right; }
   .hub-find label{ font-size:12px; color:var(--paper-dim); display:inline-flex; align-items:center; gap:10px; }
-  .hub-section{ max-width:1180px; margin:28px auto 12px; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:15px; letter-spacing:1.4px;
+  .hub-section{ max-width:1180px; margin:28px auto 12px; font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:1.4px;
     color:var(--paper); border-left:4px solid var(--amber); padding:2px 0 2px 12px; }
   .hub-link{ color:var(--paper); font-weight:600; text-decoration:underline; text-decoration-color:var(--steel-line); text-underline-offset:3px; }
   .hub-link:hover{ color:var(--amber); text-decoration-color:var(--amber); }
   .recap{ max-width:1180px; margin:0 auto; border:1px solid var(--steel-line); border-radius:8px; background:var(--panel); padding:22px; }
-  .recap-head h2{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:28px; margin:0 0 8px; line-height:1.15; }
+  .recap-head h2{ font-family:var(--font-display); font-weight:700; font-size:28px; margin:0 0 8px; line-height:1.15; }
   .recap-head p{ margin:0; color:var(--paper-dim); font-size:14px; line-height:1.6; }
   .podium{ display:flex; justify-content:center; align-items:flex-end; gap:12px; margin:22px 0 14px; flex-wrap:wrap; }
   .pod{ flex:1 1 150px; max-width:230px; text-align:center; padding:14px 10px; border:1px solid var(--steel-line); border-radius:8px; background:var(--panel-2); }
   .pod.p1{ border-color:var(--amber); padding-top:22px; padding-bottom:22px; }
-  .pod-pos{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:13px; letter-spacing:1px; color:var(--paper-dim); }
+  .pod-pos{ font-family:var(--font-display); font-weight:700; font-size:13px; letter-spacing:1px; color:var(--paper-dim); }
   .pod.p1 .pod-pos{ color:var(--amber); }
   .pod-num{ display:inline-flex; align-items:center; justify-content:center; min-width:52px; height:52px; margin:8px 0; border:3px solid var(--paper); border-radius:50%;
-    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:20px; }
-  .pod-name{ display:block; font-family:'Rajdhani',sans-serif; font-size:18px; }
+    font-family:var(--font-display); font-weight:700; font-size:20px; }
+  .pod-name{ display:block; font-family:var(--font-display); font-size:18px; }
   .pod-sub{ color:var(--paper-dim); font-size:11.5px; margin-top:3px; }
   .facts{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:8px; }
   .fact{ background:var(--panel-2); border:1px solid var(--steel-line); border-radius:999px; padding:6px 14px; font-size:12px; color:var(--paper-dim); }
-  .fact b{ color:var(--paper); margin-left:6px; font-family:'Rajdhani',sans-serif; font-size:13px; }
+  .fact b{ color:var(--paper); margin-left:6px; font-family:var(--font-display); font-size:13px; }
   .stories{ max-width:1180px; margin:12px auto 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:12px; }
   .story{ border:1px solid var(--steel-line); border-left:4px solid var(--amber); border-radius:6px; background:var(--panel); padding:16px 18px; }
-  .story-tag{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:11px; letter-spacing:1.4px; color:var(--amber); text-transform:uppercase; }
-  .story-title{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:19px; margin:3px 0 6px; line-height:1.2; }
+  .story-tag{ font-family:var(--font-display); font-weight:700; font-size:11px; letter-spacing:1.4px; color:var(--amber); text-transform:uppercase; }
+  .story-title{ font-family:var(--font-display); font-weight:700; font-size:19px; margin:3px 0 6px; line-height:1.2; }
   .story-text{ color:var(--paper-dim); font-size:13px; line-height:1.6; }
   .hub-grid{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
   .hub-panel{ border:1px solid var(--steel-line); border-radius:8px; background:var(--panel); padding:16px 18px; }
-  .hp-title{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:12.5px; letter-spacing:1.2px; color:var(--paper-dim); margin-bottom:10px; display:flex; justify-content:space-between; gap:10px; }
+  .hp-title{ font-family:var(--font-display); font-weight:700; font-size:12.5px; letter-spacing:1.2px; color:var(--paper-dim); margin-bottom:10px; display:flex; justify-content:space-between; gap:10px; }
   .hp-title a{ color:var(--amber); text-decoration:none; letter-spacing:.3px; }
   .mini-tbl{ width:100%; border-collapse:collapse; font-size:13px; }
-  .mini-tbl th{ text-align:left; font-size:10.5px; color:var(--paper-dim); font-family:'Rajdhani',sans-serif; letter-spacing:.5px; padding:4px 6px; }
-  .mini-tbl td{ padding:7px 6px; border-top:1px solid var(--steel-line); font-family:'Rajdhani',sans-serif; font-weight:600; }
+  .mini-tbl th{ text-align:left; font-size:10.5px; color:var(--paper-dim); font-family:var(--font-display); letter-spacing:.5px; padding:4px 6px; }
+  .mini-tbl td{ padding:7px 6px; border-top:1px solid var(--steel-line); font-family:var(--font-display); font-weight:600; }
   .lead-row{ display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--steel-line); font-size:13px; color:var(--paper-dim); }
   .lead-row:first-of-type{ border-top:none; }
-  .lead-row b{ color:var(--amber); font-family:'Rajdhani',sans-serif; margin-left:4px; }
-  .mv{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:11.5px; }
+  .lead-row b{ color:var(--amber); font-family:var(--font-display); margin-left:4px; }
+  .mv{ font-family:var(--font-display); font-weight:700; font-size:11.5px; }
   .mv.up{ color:#3EA66B; } .mv.down{ color:#E5694D; } .mv.same{ color:var(--paper-dim); } .mv.new{ color:var(--amber); }
   .strip{ max-width:1180px; margin:0 auto 14px; display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; }
   .strip-cell{ flex:0 0 112px; border:1px solid var(--steel-line); border-radius:6px; background:var(--panel); padding:10px; text-align:center; }
-  .strip-wk{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:12px; color:var(--amber); letter-spacing:1px; }
+  .strip-wk{ font-family:var(--font-display); font-weight:700; font-size:12px; color:var(--amber); letter-spacing:1px; }
   .strip-track{ font-size:11px; color:var(--paper-dim); margin:2px 0 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .strip-win{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:15px; }
+  .strip-win{ font-family:var(--font-display); font-weight:700; font-size:15px; }
   .hub-stats{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
   @media (max-width:640px){ .hub-hero h1{ font-size:32px; } .recap-head h2{ font-size:23px; } .hub-find{ text-align:left; } }
 
@@ -544,39 +593,54 @@
   .hub-main{ border:1px solid var(--steel-line); border-radius:8px; background:var(--panel); overflow:hidden; min-width:0; }
   .hub-tabs{ display:flex; gap:2px; border-bottom:1px solid var(--steel-line); background:var(--panel-2); overflow-x:auto; }
   .hub-tab{ flex:0 0 auto; border:none; background:none; color:var(--paper-dim); cursor:pointer; padding:13px 18px; white-space:nowrap;
-    font-family:'Rajdhani',sans-serif; font-weight:700; font-size:14px; letter-spacing:.5px; border-bottom:3px solid transparent; }
+    font-family:var(--font-display); font-weight:700; font-size:14px; letter-spacing:.5px; border-bottom:3px solid transparent; }
   .hub-tab:hover{ color:var(--paper); }
   .hub-tab.active{ color:var(--amber); border-bottom-color:var(--amber); background:var(--panel); }
   .tab-n{ display:inline-block; min-width:20px; padding:1px 6px; margin-left:4px; border-radius:999px; background:var(--steel-line); color:var(--paper); font-size:11px; text-align:center; }
   .hub-tab.active .tab-n{ background:var(--amber); color:#0b0d10; }
   .hub-pane{ display:none; }
   .hub-pane.active{ display:block; }
-  .pane-head{ padding:16px 20px 4px; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:12.5px; letter-spacing:1.2px; color:var(--paper-dim); text-transform:uppercase; }
+  .pane-head{ padding:16px 20px 4px; font-family:var(--font-display); font-weight:700; font-size:12.5px; letter-spacing:1.2px; color:var(--paper-dim); text-transform:uppercase; }
   .feed{ list-style:none; margin:0; padding:8px 20px 14px; position:relative; }
   .feed::before{ content:""; position:absolute; left:39px; top:22px; bottom:26px; width:2px; background:var(--steel-line); }
   .feed-item{ display:flex; gap:16px; padding:12px 0; position:relative; }
   .feed-dot{ flex:0 0 38px; width:38px; height:38px; border-radius:50%; background:var(--panel-2); border:2px solid var(--amber); color:var(--amber);
-    display:flex; align-items:center; justify-content:center; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:15px; position:relative; z-index:1; }
-  .feed-tag{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:11px; letter-spacing:1.4px; color:var(--amber); text-transform:uppercase; }
-  .feed-title{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:19px; line-height:1.2; margin:2px 0 4px; }
+    display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:15px; position:relative; z-index:1; }
+  .feed-tag{ font-family:var(--font-display); font-weight:700; font-size:11px; letter-spacing:1.4px; color:var(--amber); text-transform:uppercase; }
+  .feed-title{ font-family:var(--font-display); font-weight:700; font-size:19px; line-height:1.2; margin:2px 0 4px; }
   .feed-text{ color:var(--paper-dim); font-size:13.5px; line-height:1.6; }
   .feed-empty{ padding:24px 20px; }
   .hub-side{ display:flex; flex-direction:column; gap:14px; min-width:0; }
-  .dw-big{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:24px; color:var(--amber); line-height:1.1; }
+  .dw-big{ font-family:var(--font-display); font-weight:700; font-size:24px; color:var(--amber); line-height:1.1; }
   .dw-sub{ color:var(--paper-dim); font-size:12px; margin:3px 0 8px; line-height:1.45; }
   .glance{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .glance div{ background:var(--panel-2); border-radius:6px; padding:10px; text-align:center; }
-  .glance b{ display:block; font-family:'Rajdhani',sans-serif; font-size:22px; color:var(--paper); }
+  .glance b{ display:block; font-family:var(--font-display); font-size:22px; color:var(--paper); }
   .glance span{ font-size:11px; color:var(--paper-dim); }
   @media (max-width:900px){ .hub-cols{ grid-template-columns:1fr; } .feed::before{ left:35px; } }
 
   .hub-leftcol{ min-width:0; display:flex; flex-direction:column; gap:14px; }
   .hub-extra .awards{ grid-column:1 / -1; }
   .hp-title span{ font-weight:600; letter-spacing:.4px; color:var(--paper-dim); text-transform:none; }
+  .aw-cards{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .aw-card{ background:var(--panel-2); border:1px solid var(--steel-line); border-radius:8px; padding:12px 14px; min-width:0; }
+  .aw-card.wide{ grid-column:1 / -1; }
+  .aw-card h4{ margin:0 0 6px; font-family:var(--font-display); font-weight:700; font-size:12px; letter-spacing:1.3px; color:var(--paper-dim); }
+  .ac-row{ display:grid; grid-template-columns:20px minmax(0,1fr) auto; gap:8px; align-items:center; padding:6px 0; border-top:1px solid var(--steel-line); font-size:13.5px; }
+  .ac-row:first-of-type{ border-top:0; }
+  .ac-rank{ font-family:var(--font-display); font-weight:700; color:var(--paper-dim); }
+  .ac-row.lead .ac-rank{ color:var(--amber); }
+  .ac-name{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ac-val{ text-align:right; font-family:var(--font-display); font-weight:700; line-height:1.15; }
+  .ac-val small{ display:block; font-family:var(--font-body); font-weight:400; font-size:11px; color:var(--paper-dim); }
+  .ac-pick{ padding:0 0 8px; margin-bottom:2px; font-size:13.5px; border-bottom:1px solid var(--steel-line); }
+  .ac-pick .aw-tag{ margin-left:0; margin-right:6px; }
+  .ac-foot{ margin-top:6px; }
+  @media (max-width:700px){ .aw-cards{ grid-template-columns:1fr; } }
   .awards-grid{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:24px; }
-  .aw-k{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:11.5px; letter-spacing:1.3px; color:var(--paper-dim); margin-bottom:4px; }
+  .aw-k{ font-family:var(--font-display); font-weight:700; font-size:11.5px; letter-spacing:1.3px; color:var(--paper-dim); margin-bottom:4px; }
   .aw-odds{ display:grid; grid-template-columns:minmax(90px,1.1fr) 1.4fr 42px; gap:10px; align-items:center; padding:5px 0; font-size:13.5px; }
-  .aw-odds b{ text-align:right; font-family:'Rajdhani',sans-serif; font-size:15px; color:var(--paper); }
+  .aw-odds b{ text-align:right; font-family:var(--font-display); font-size:15px; color:var(--paper); }
   .ao-bar{ height:7px; background:var(--panel-2); border-radius:999px; overflow:hidden; }
   .ao-bar i{ display:block; height:100%; background:linear-gradient(90deg,var(--amber),#F5C26B); border-radius:999px; }
   .aw-item{ padding:8px 0; border-bottom:1px solid var(--steel-line); }
@@ -584,10 +648,10 @@
   .aw-item:last-child{ border-bottom:0; padding-bottom:0; }
   .aw-v{ font-size:14.5px; font-weight:600; color:var(--paper); }
   .aw-s{ font-size:12px; color:var(--paper-dim); line-height:1.45; margin-top:1px; }
-  .aw-v .yn{ display:inline-block; padding:1px 10px; border-radius:4px; font-family:'Rajdhani',sans-serif; font-weight:700; letter-spacing:1.2px; }
+  .aw-v .yn{ display:inline-block; padding:1px 10px; border-radius:4px; font-family:var(--font-display); font-weight:700; letter-spacing:1.2px; }
   .yn.yes{ background:rgba(76,175,110,.2); color:#6fd49a; }
   .yn.no{ background:rgba(255,255,255,.07); color:var(--paper-dim); }
-  .aw-tag{ margin-left:8px; font-size:10px; letter-spacing:1px; font-family:'Rajdhani',sans-serif; font-weight:700; color:var(--amber); border:1px solid var(--amber); border-radius:3px; padding:0 5px; vertical-align:2px; }
+  .aw-tag{ margin-left:8px; font-size:10px; letter-spacing:1px; font-family:var(--font-display); font-weight:700; color:var(--amber); border:1px solid var(--amber); border-radius:3px; padding:0 5px; vertical-align:2px; }
   .aw-rules{ margin-top:12px; padding-top:10px; border-top:1px solid var(--steel-line); font-size:12.5px; color:var(--paper-dim); }
   .aw-rules summary{ cursor:pointer; color:var(--amber); }
   .aw-rules ul{ margin:8px 0 0; padding-left:18px; line-height:1.55; }
@@ -595,6 +659,19 @@
   @media (max-width:700px){ .awards-grid{ grid-template-columns:1fr; gap:16px; } }
   .hub-extra{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   @media (max-width:640px){ .hub-extra{ grid-template-columns:1fr; } }
+
+  /* hover / keyboard-focus outline on everything clickable */
+  a[href], button:not(:disabled), [onclick], summary, select:not(:disabled){ transition:outline-color .12s ease; }
+  [onclick]{ cursor:pointer; }
+  a[href]:hover, button:not(:disabled):hover, [onclick]:hover, summary:hover, select:not(:disabled):hover,
+  a[href]:focus-visible, button:not(:disabled):focus-visible, [onclick]:focus-visible, summary:focus-visible, select:not(:disabled):focus-visible{
+    outline:1px solid var(--amber); outline-offset:2px; border-radius:6px;
+  }
+  .hub-link:hover, .name-link:hover, .hub-link:focus-visible, .name-link:focus-visible{ outline-offset:1px; border-radius:3px; }
+  tr[onclick]:hover, tr[onclick]:focus-visible{ outline-offset:-1px; border-radius:0; }
+  .driver-menu button:hover, .driver-menu button:focus-visible{ outline-offset:-1px; border-radius:4px; }
+  .vt-btn:hover, .vt-btn:focus-visible{ outline-offset:-1px; }
+  details.rules-group > summary:hover, details.rules-group > summary:focus-visible{ border-radius:3px; outline-offset:4px; }
 </style>
 </head>
 <body>
@@ -628,7 +705,7 @@ const DEFAULT_CONFIG = {
   leagueName: 'My League',
   racesPerSeason: 15,
   seasonsPerYear: 2,
-  awards: { cleanestMinRaces: 13 },
+  awards: { cleanestMinRaces: 13, rookieMinRaces: 13 },
   tiers: [
     { name: 'Ruby',     min: 1,  max: 5,  color: '#FF5C7A' },
     { name: 'Diamond',  min: 6,  max: 10, color: '#8FC7FF' },
@@ -643,6 +720,21 @@ const DEFAULT_CONFIG = {
     share: [25, 20, 15, 12, 10, 7, 5, 3, 2, 1],          // % of the Clean Bonus Pool by cleanliness rank
   },
 };
+// Rookie of the Year chase: in every race only the rookies are ranked against each other.
+const ROOKIE_SCORING = { rank: [10, 7, 5, 3, 2, 1], win: 5, top5: 2, pole: 1 };   // best rookie, 2nd, 3rd, 4th, 5th, 6th and below; then bonuses (they stack)
+// A season's own settings: how many races it has and how its Dash For Cash is set up. Anything a season doesn't set falls back to the league defaults.
+function mergeDash(base, o){
+  o = o || {};
+  const num = (v, d) => (v === undefined || v === null || v === '' || isNaN(+v)) ? d : +v;
+  const list = (v, d) => (Array.isArray(v) && v.length ? v : d).map(Number);
+  return {
+    enabled: o.enabled === undefined ? base.enabled : o.enabled !== false,
+    pot: Math.max(0, num(o.pot, base.pot)),
+    finalRaces: Math.max(1, num(o.finalRaces, base.finalRaces)),
+    maxDeductionPct: Math.min(100, Math.max(0, num(o.maxDeductionPct, base.maxDeductionPct))),
+    base: list(o.base, base.base), share: list(o.share, base.share),
+  };
+}
 function withDefaults(c){
   c = c || {};
   const d = c.dash || {};
@@ -650,7 +742,7 @@ function withDefaults(c){
     leagueName: c.leagueName || DEFAULT_CONFIG.leagueName,
     racesPerSeason: Math.max(1, +c.racesPerSeason || DEFAULT_CONFIG.racesPerSeason),
     seasonsPerYear: Math.max(1, +c.seasonsPerYear || DEFAULT_CONFIG.seasonsPerYear),
-    awards: { cleanestMinRaces: Math.max(1, +((c.awards || {}).cleanestMinRaces) || DEFAULT_CONFIG.awards.cleanestMinRaces) },
+    awards: { cleanestMinRaces: Math.max(1, +((c.awards || {}).cleanestMinRaces) || DEFAULT_CONFIG.awards.cleanestMinRaces), rookieMinRaces: Math.max(1, +((c.awards || {}).rookieMinRaces) || DEFAULT_CONFIG.awards.rookieMinRaces) },
     tiers: (c.tiers && c.tiers.length ? c.tiers : DEFAULT_CONFIG.tiers).map(t => ({ name: t.name, min: +t.min, max: +t.max, color: t.color || '#E8A33D' })),
     dash: {
       enabled: d.enabled !== false,
@@ -714,10 +806,12 @@ function buildLeague(data){
   seasons.forEach((se, i) => {
     const o = seasonOv[se.id] || {};
     se.index = i;
+    se.length = Math.max(1, +o.racesPerSeason || cfg.racesPerSeason);
+    se.dashCfg = mergeDash(cfg.dash, o.dash);
     se.year = new Date(se.startDate).getUTCFullYear();
     se.raceCount = se.races.length;
     se.complete = typeof o.complete === 'boolean' ? o.complete
-      : ((i < seasons.length - 1 && se.raceCount > 0) || se.raceCount >= cfg.racesPerSeason);
+      : ((i < seasons.length - 1 && se.raceCount > 0) || se.raceCount >= se.length);
     se.races.forEach((r, k) => { r.week = k + 1; });
   });
   const seasonById = Object.fromEntries(seasons.map(se => [se.id, se]));
@@ -799,7 +893,7 @@ function buildLeague(data){
     return d ? { d, st: se.byId[d.id] || null, manual: true } : null;
   };
   seasons.forEach(se => {
-    const seasonLen = se.complete ? se.raceCount : Math.max(se.raceCount, cfg.racesPerSeason);
+    const seasonLen = se.complete ? se.raceCount : Math.max(se.raceCount, se.length);
     const left = Math.max(0, seasonLen - se.raceCount);
     const required = Math.max(1, Math.ceil(seasonLen * cfg.awards.cleanestMinRaces / cfg.racesPerSeason));
     // cleanest: fewest total incident points among drivers who made (or can still make) the minimum number of starts
@@ -814,12 +908,35 @@ function buildLeague(data){
       improved = se.standings.map(st => { const was = prev.byId[st.d.id]; return was && was.standing != null && st.standing != null && was.races >= half(prev) && st.races >= half(se) ? { d: st.d, st, was, gain: was.standing - st.standing } : null; })
         .filter(x => x && x.gain > 0).sort((a, b) => b.gain - a.gain || a.st.standing - b.st.standing);
     }
-    // rookie: best-placed driver in their first season in the league (standings are already in order)
-    const rookies = se.index > 0 ? se.standings.filter(st => st.races > 0 && st.d.firstSeasonIndex === se.index).map(st => ({ d: st.d, st })) : [];
-    se.awards = { seasonLen, left, required, cleanest, improved, rookies,
+    // rookie chase: rank only the rookies against each other in every race
+    const ov = seasonOv[se.id] || {};
+    const listed = Array.isArray(ov.rookies) ? ov.rookies.map(Number).filter(id => driverById[id]) : [];
+    const pool = (listed.length ? listed.map(id => driverById[id]) : (se.index > 0 ? drivers.filter(d => d.firstSeasonIndex === se.index) : []))
+      .filter((d, i, a) => a.indexOf(d) === i);
+    const rookieReq = Math.max(1, Math.ceil(seasonLen * cfg.awards.rookieMinRaces / cfg.racesPerSeason));
+    const crows = pool.map(d => { const st = se.byId[d.id] || null; return { d, st, rows: st ? st.rows : [], perRace: {}, beat: 0, points: 0 }; });
+    se.races.forEach(r => {
+      const here = crows.map(c => ({ c, row: c.rows.find(x => x.raceId === r.id) })).filter(x => x.row).sort((a, b) => a.row.finish - b.row.finish);
+      here.forEach((x, i) => {
+        const base = ROOKIE_SCORING.rank[Math.min(i, ROOKIE_SCORING.rank.length - 1)];
+        const bonus = (x.row.finish === 1 ? ROOKIE_SCORING.win : 0) + (x.row.finish <= 5 ? ROOKIE_SCORING.top5 : 0) + (x.row.start === 1 ? ROOKIE_SCORING.pole : 0);
+        x.c.perRace[r.id] = { pts: base + bonus, rank: i + 1, base, bonus };
+        x.c.points += base + bonus;
+        if (i === 0) x.c.beat++;
+      });
+    });
+    crows.forEach(c => {
+      c.races = c.rows.length; c.wins = c.rows.filter(x => x.finish === 1).length; c.top5 = c.rows.filter(x => x.finish <= 5).length; c.poles = c.rows.filter(x => x.start === 1).length;
+      c.avgFinish = c.races ? c.rows.reduce((a, x) => a + x.finish, 0) / c.races : 99;
+      c.qualified = c.races >= rookieReq; c.needs = Math.max(0, rookieReq - c.races); c.viable = c.races > 0 && c.races + left >= rookieReq;
+    });
+    crows.sort((a, b) => (b.viable - a.viable) || b.points - a.points || b.wins - a.wins || b.beat - a.beat || a.avgFinish - b.avgFinish);
+    const chaseLead = crows.find(c => c.viable && c.races > 0);
+    const rookies = crows;
+    se.awards = { seasonLen, left, required, cleanest, improved, rookies, rookieChase: { rows: crows, required: rookieReq, listed: listed.length > 0 },
       cleanestPick: manualPick(se, 'cleanest') || cleanest[0] || null,
       improvedPick: manualPick(se, 'mostImproved') || (improved[0] ? Object.assign({ manual: false }, improved[0]) : null),
-      rookiePick: manualPick(se, 'rookie') || (rookies[0] ? { d: rookies[0].d, st: rookies[0].st, manual: false } : null) };
+      rookiePick: manualPick(se, 'rookie') || (chaseLead ? { d: chaseLead.d, st: chaseLead.st, manual: false, chase: chaseLead } : null) };
   });
   seasons.filter(se => se.complete && se.raceCount > 0 && se.standings.length).forEach(se => {
     se.standings[0].d.titles.push(se.id);
@@ -874,10 +991,10 @@ const srText = (d) => d.srOverride ? d.srOverride : d.sr == null ? '—' : `${li
 // all deductions fund the Clean Bonus Pool, shared out by cleanliness rank.
 function getDash(sid){
   if (L.dashCache[sid]) return L.dashCache[sid];
-  const se = L.seasonById[sid], cfg = L.cfg, dc = cfg.dash;
+  const se = L.seasonById[sid], cfg = L.cfg, dc = se.dashCfg;
   const ranked = se.standings.filter(st => st.standing != null);
   const places = Math.min(dc.base.length, ranked.length);
-  const startWeek = se.complete ? Math.max(1, se.raceCount - dc.finalRaces + 1) : cfg.racesPerSeason - dc.finalRaces + 1;
+  const startWeek = se.complete ? Math.max(1, se.raceCount - dc.finalRaces + 1) : se.length - dc.finalRaces + 1;
   let res;
   if (!dc.enabled) res = { state: 'disabled', se };
   else if (se.raceCount < startWeek) res = { state: 'notStarted', se, startWeek };
@@ -943,6 +1060,20 @@ function avgOver(members, key){
   return raced.length ? sumOf(raced, d => d.cur[key]) / raced.length : null;
 }
 
+// Teams that are running in the current season: any team with a driver on this season's roster, plus teams the league listed for the season.
+function activeTeamIds(){
+  if (L._activeTeams) return L._activeTeams;
+  const se = L.current, out = new Set();
+  if (se){
+    const o = (DATA.seasons || {})[se.id] || {};
+    (Array.isArray(o.teamList) ? o.teamList : []).forEach(id => out.add(id));
+    L.drivers.forEach(d => {
+      const ov = (DATA.drivers || {})[d.id] || {};
+      if (d.rows.some(r => r.seasonId === se.id) || Object.prototype.hasOwnProperty.call(ov.teamBySeason || {}, se.id)){ const tid = L.teamFor(d.id, se.id); if (tid) out.add(tid); }
+    });
+  }
+  return (L._activeTeams = out);
+}
 function buildTeams(){
   const cur = L.current;
   const teams = L.teams.map(t => {
@@ -1039,11 +1170,14 @@ const f1 = (n) => n == null ? '—' : n.toFixed(1);
 function viewToggle(active){
   return `
     <div class="view-toggle">
-      <button class="vt-btn ${active === 'home' ? 'active' : ''}" onclick="go('${HOME}')">Home</button>
-      <button class="vt-btn ${active === 'drivers' ? 'active' : ''}" onclick="go('drivers')">Drivers</button>
-      <button class="vt-btn ${active === 'teams' ? 'active' : ''}" onclick="go('teams')">Teams</button>
-      <button class="vt-btn ${active === 'dash' ? 'active' : ''}" onclick="go('dash')">The Dash For Cash tournament</button>
-      <button class="vt-btn ${active === 'rules' ? 'active' : ''}" onclick="go('rules')">Rules</button>
+      <div class="vt-top"><button class="vt-btn ${active === 'home' ? 'active' : ''}" onclick="go('${HOME}')">Home</button></div>
+      <div class="vt-rest">
+        <button class="vt-btn ${active === 'drivers' ? 'active' : ''}" onclick="go('drivers')">Drivers</button>
+        <button class="vt-btn ${active === 'teams' ? 'active' : ''}" onclick="go('teams')">Teams</button>
+        ${dashOn() ? `<button class="vt-btn vt-dash ${active === 'dash' ? 'active' : ''}" onclick="go('dash')">The Dash For Cash tournament</button>` : ''}
+        <button class="vt-btn ${active === 'history' ? 'active' : ''}" onclick="go('history')">League History</button>
+        <button class="vt-btn ${active === 'rules' ? 'active' : ''}" onclick="go('rules')">Rules</button>
+      </div>
     </div>`;
 }
 function emptyState(title, body){
@@ -1056,10 +1190,15 @@ function rankTag(standing){
   return `<span class="rank-tag" style="color:${esc(t.color)}">${gemSVG(t.color)}${esc(t.name)}</span>`;
 }
 
+// Is the Dash For Cash switched on? When it is off, every Dash page, box and mention is hidden from the site.
+// Is the Dash For Cash running this season? When it is off, every Dash page, box and mention for the season is hidden.
+const dashOn = () => !!(L && L.current && L.current.dashCfg && L.current.dashCfg.enabled);
+// Has any season run the Dash For Cash? (Career, team and history pages keep showing past Dash results.)
+const dashEver = () => !!(L && L.seasons.some(se => se.dashCfg && se.dashCfg.enabled));
 // The Dash For Cash is live once the current season has reached its first Dash race (and stays open for the final payouts).
 function dashLive(){
   const se = L.current;
-  return !!(se && L.cfg.dash.enabled && getDash(se.id).state === 'ok');
+  return !!(se && se.dashCfg.enabled && getDash(se.id).state === 'ok');
 }
 // Driver chooser: season card, career card, or Dash For Cash standing
 function closeDriverMenu(){ const m = document.getElementById('driverMenu'); if (m) m.remove(); }
@@ -1076,7 +1215,7 @@ function openDriverMenu(e, el, id){
       ? `<button onclick="goTo('season-${id}')">Current Season Driver Card</button>`
       : `<button disabled title="This driver has no results in the current season">Current Season Driver Card<span class="dm-lock">NO RESULTS</span></button>`}
     <button onclick="goTo('driver-${id}')">Career Driver Card</button>
-    ${dashLive()
+    ${!dashOn() ? '' : dashLive()
       ? `<button onclick="goTo('dashdriver-${id}')">Dash For Cash Tournament</button>`
       : `<button disabled title="Unlocks when the tournament is live">Dash For Cash Tournament<span class="dm-lock">LOCKED</span></button>`}`;
   document.body.appendChild(m);
@@ -1152,7 +1291,7 @@ function renderDrivers(sortKey){
   setApp(`
     ${viewToggle('drivers')}
     <div class="list-header"><h1>Driver Stats</h1></div>
-    <p class="dash-sub">${esc(se.name)} · ${se.raceCount} of ${L.cfg.racesPerSeason} races completed${se.complete ? ' · season complete' : ''}</p>
+    <p class="dash-sub">${esc(se.name)} · ${se.raceCount} of ${se.length} races completed${se.complete ? ' · season complete' : ''}</p>
     <div class="legend">
       ${L.cfg.tiers.map(t => `
         <div class="legend-item">${gemSVG(t.color)}<span style="color:${esc(t.color)}">${esc(t.name)}</span>
@@ -1263,6 +1402,7 @@ function careerCardHTML(d){
           <span class="rank-chip-count">×${r.count}</span></div>`).join('')}</div>`
         : '<div class="empty">Ranks are awarded when a season is completed</div>'}
     </div>
+    ${dashEver() ? `
     <div class="section">
       <div class="h">THE DASH FOR CASH</div>
       <div class="dash-tiles">
@@ -1271,6 +1411,7 @@ function careerCardHTML(d){
         <div class="tot sm"><div class="n">${dc.avgClean === null ? '—' : '#' + dc.avgClean.toFixed(1)}</div><div class="l">Avg Cleanliness Rank</div></div>
       </div>
     </div>
+    ` : ''}
     <div class="section">
       <button class="log-btn" onclick="go('log-${d.id}')">Career Performance Log &nearr;</button>
     </div>
@@ -1376,7 +1517,7 @@ function renderLog(id){
               <span class="${s.awards.length ? 'award-yes' : 'award-no'}">${esc(awardText)}</span>
               ${dashLine ? `<span>${dashLine}</span>` : ''}
             </div>
-            ${L.cfg.dash.enabled ? `<button class="dash-btn" onclick="go('dash-${se.id}')">Dash For Cash standings &rarr;</button>` : ''}
+            ${se.dashCfg.enabled ? `<button class="dash-btn" onclick="go('dash-${se.id}')">Dash For Cash standings &rarr;</button>` : ''}
           </div></td></tr></tfoot>
         </table>
       </div>
@@ -1415,7 +1556,7 @@ function renderDash(sid, focusId){
   const se = sid != null && L.seasonById[sid] ? L.seasonById[sid] : L.current;
   if (!se){ setIntro(''); setApp(`${viewToggle('dash')}${noDataState()}`); return; }
   setIntro('');
-  const dc = L.cfg.dash, dd = getDash(se.id);
+  const dc = se.dashCfg, dd = getDash(se.id);
   const isCurrent = se === L.current;
   const select = `<select class="season-select" onchange="go(this.value === '${L.current.id}' ? 'dash' : 'dash-' + this.value)">
     ${[...L.seasons].reverse().map(s => `<option value="${s.id}" ${s === se ? 'selected' : ''}>${esc(s.name)}${s.complete ? '' : ' (in progress)'}</option>`).join('')}</select>`;
@@ -1468,7 +1609,7 @@ function renderDash(sid, focusId){
   setApp(`
     ${head}
       <p class="dash-sub">${dd.provisional
-        ? `<b class="neg">LIVE</b> — ${esc(se.name)} is in progress (${se.raceCount} of ${L.cfg.racesPerSeason} races). Standings and payouts below are projected from the current standings.`
+        ? `<b class="neg">LIVE</b> — ${esc(se.name)} is in progress (${se.raceCount} of ${se.length} races). Standings and payouts below are projected from the current standings.`
         : `The final ${windowRaces.length} races (Races ${first}–${lastW}) of ${esc(se.name)}.`}
         Only the top ${dc.base.length} in the standings are eligible for the $${fmt(dc.pot)} prize pool.</p>
       <div class="hist-h">PRIZE POOL BREAKDOWN</div>
@@ -1497,7 +1638,7 @@ function renderDash(sid, focusId){
       <details class="rules-box">
         <summary>Dash For Cash rules</summary>
         <div class="rules-body">
-          <p>The Dash For Cash covers the final ${dc.finalRaces} races of the ${L.cfg.racesPerSeason}-race season. Only the top ${dc.base.length} drivers in the overall standings after the final race are eligible for the $${fmt(dc.pot)} prize pool.</p>
+          <p>The Dash For Cash covers the final ${dc.finalRaces} races of the ${se.length}-race season. Only the top ${dc.base.length} drivers in the overall standings after the final race are eligible for the $${fmt(dc.pot)} prize pool.</p>
           <div class="rules-cols">
             <div><h3>1. BASE POSITIONAL PAYOUTS</h3>
               <table class="mini-table">${dc.base.map((b, i) => `<tr><td>${ordinal(i + 1)}</td><td>$${fmt(b)}</td></tr>`).join('')}</table></div>
@@ -1651,7 +1792,7 @@ function seasonStory(se){
   if (!ranked.length) return [];
   const out = [];
   const add = (tag, title, text) => out.push({ tag, title, text });
-  const n = se.raceCount, M = L.cfg.racesPerSeason, toGo = Math.max(0, M - n);
+  const n = se.raceCount, M = se.length, toGo = Math.max(0, M - n);
   const leader = ranked[0], second = ranked[1], third = ranked[2];
   const winsOf = (s) => s.wins;
   const winners = ranked.filter(s => s.wins > 0).sort((a, b) => b.wins - a.wins);
@@ -1714,7 +1855,7 @@ function seasonStory(se){
   }
 
   // the Dash For Cash
-  const dc = L.cfg.dash;
+  const dc = se.dashCfg;
   if (dc.enabled){
     const startWeek = M - dc.finalRaces + 1, cut = dc.base.length;
     const lastIn = ranked[cut - 1], firstOut = ranked[cut];
@@ -1786,7 +1927,7 @@ function seededRand(seed){
 function titleOdds(se){
   const ranked = se.standings.filter(s => s.standing != null);
   if (!ranked.length) return { rows: [], left: 0, clinched: false };
-  const left = se.complete ? 0 : Math.max(0, L.cfg.racesPerSeason - se.raceCount);
+  const left = se.complete ? 0 : Math.max(0, se.length - se.raceCount);
   const leader = ranked[0];
   const maxPts = Math.max(44, ...se.races.flatMap(r => r.results.map(x => x.pts || 0)));
   const pool = ranked.filter(s => s.points + left * maxPts >= leader.points);
@@ -1831,46 +1972,44 @@ function championProjection(se, odds){
 function awardsCard(se){
   const aw = se.awards, odds = titleOdds(se);
   if (!aw || !odds.rows.length) return '';
-  const champ = championProjection(se, odds);
+  const champ = championProjection(se, odds), ch = aw.rookieChase;
   const tag = (t) => `<span class="aw-tag">${t}</span>`;
+  const row = (rank, d, val, sub) => `<div class="ac-row${rank === 1 ? ' lead' : ''}"><span class="ac-rank">${rank}</span><span class="ac-name">${dLink(d)}</span><span class="ac-val">${val}${sub ? `<small>${sub}</small>` : ''}</span></div>`;
+  const list = (items) => { let prev = null, rank = 0; return items.slice(0, 5).map((x, i) => { if (prev === null || x.key !== prev) rank = i + 1; prev = x.key; return row(rank, x.d, x.val, x.sub); }).join(''); };
+  const empty = (t) => `<div class="aw-s" style="padding:6px 0">${t}</div>`;
+  const picked = (pick) => pick && pick.manual ? `<div class="ac-pick">${tag('LEAGUE PICK')} ${dLink(pick.d)}</div>` : '';
+  const needs = (x) => x.qualified ? '' : ` · needs ${x.needs} more`;
   const oddsRows = odds.rows.slice(0, 5).map(r => `<div class="aw-odds"><span class="ao-name">${dLink(r.d)}</span><span class="ao-bar"><i style="width:${Math.max(3, r.pct)}%"></i></span><b>${r.label}</b></div>`).join('');
-  const cl = aw.cleanestPick, mi = aw.improvedPick, rk = aw.rookiePick;
-  const clean = cl
-    ? `<div class="aw-v">${dLink(cl.d)}${cl.manual ? tag('LEAGUE PICK') : ''}</div><div class="aw-s">${cl.st ? `${fmt(cl.st.inc)} incident pts · ${cl.st.races} of ${aw.seasonLen} starts${cl.manual || cl.qualified ? '' : ` · needs ${plural(cl.needs, 'more start')}`}` : 'Chosen by the league'}</div>`
-    : `<div class="aw-s">No driver is on pace for ${aw.required} of ${aw.seasonLen} starts yet.</div>`;
-  const improved = mi
-    ? `<div class="aw-v">${dLink(mi.d)}${mi.manual ? tag('LEAGUE PICK') : ''}</div><div class="aw-s">${mi.manual ? (mi.st && mi.st.standing ? `Currently ${ordinal(mi.st.standing)} in the standings` : 'Chosen by the league') : `Up ${plural(mi.gain, 'spot')}: ${ordinal(mi.was.standing)} last season to ${ordinal(mi.st.standing)} now`}</div>`
-    : `<div class="aw-s">${se.index === 0 ? 'Needs a previous season to compare against.' : 'No driver has moved up from last season yet.'}</div>`;
-  const rookie = rk
-    ? `<div class="aw-v">${dLink(rk.d)}${rk.manual ? tag('LEAGUE PICK') : ''}</div><div class="aw-s">${rk.st && rk.st.standing ? `${ordinal(rk.st.standing)} in the standings` : 'Chosen by the league'}</div>`
-    : `<div class="aw-s">No first-year driver has raced yet.</div>`;
+  const cleanest = aw.cleanest.map(c => ({ d: c.d, key: c.st.inc, val: `${fmt(c.st.inc)} inc`, sub: `${c.st.races}/${aw.seasonLen} starts${needs(c)}` }));
+  const improved = aw.improved.map(x => ({ d: x.d, key: x.gain, val: `+${x.gain}`, sub: `${ordinal(x.was.standing)} → ${ordinal(x.st.standing)}` }));
+  const rookies = (ch ? ch.rows.filter(r => r.viable && r.races > 0) : []).map(r => ({ d: r.d, key: r.points, val: `${fmt(r.points)} rookie pts`, sub: `${r.races} races${needs(r)}` }));
+  const card = (title, inner, foot) => `<div class="aw-card"><h4>${title}</h4>${inner}${foot || ''}</div>`;
   return `<div class="hub-panel awards"><div class="hp-title">AWARDS RACE <span>${esc(se.name)} · ${se.complete ? 'final' : `projected · ${plural(aw.left, 'race')} to go`}</span></div>
-    <div class="awards-grid">
-      <div><div class="aw-k">SEASON TITLE ODDS</div>${oddsRows}
+    <div class="aw-cards">
+      <div class="aw-card wide"><h4>SEASON TITLE ODDS</h4>${oddsRows}
         <div class="aw-s" style="margin-top:6px">${odds.clinched ? (se.complete ? 'Final result.' : 'Title clinched: no one else can catch the leader.') : 'Simulated from the points standings, each driver’s scoring pace and the races left.'}</div></div>
-      <div>
-        <div class="aw-item"><div class="aw-k">CHAMPION OF THE YEAR</div><div class="aw-v"><span class="yn ${champ.yes ? 'yes' : 'no'}">${champ.yes ? 'YES' : 'NO'}</span></div>${champ.candidate ? `<div class="aw-odds"><span class="ao-name">${dLink(champ.candidate.d)}</span><span class="ao-bar"><i style="width:${Math.max(3, champ.candidate.pct)}%"></i></span><b>${champ.candidate.label}</b></div>` : ''}<div class="aw-s">${esc(champ.text)}</div></div>
-        <div class="aw-item"><div class="aw-k">CLEANEST DRIVER</div>${clean}</div>
-        <div class="aw-item"><div class="aw-k">MOST IMPROVED</div>${improved}</div>
-        <div class="aw-item"><div class="aw-k">ROOKIE OF THE YEAR</div>${rookie}</div>
-      </div>
+      ${card('CHAMPION OF THE YEAR', `<div class="aw-v"><span class="yn ${champ.yes ? 'yes' : 'no'}">${champ.yes ? 'YES' : 'NO'}</span></div>${champ.candidate ? `<div class="aw-odds"><span class="ao-name">${dLink(champ.candidate.d)}</span><span class="ao-bar"><i style="width:${Math.max(3, champ.candidate.pct)}%"></i></span><b>${champ.candidate.label}</b></div>` : ''}<div class="aw-s">${esc(champ.text)}</div>`)}
+      ${card('CLEANEST DRIVER', picked(aw.cleanestPick) + (cleanest.length ? list(cleanest) : empty(`No driver is on pace for ${aw.required} of ${aw.seasonLen} starts yet.`)), cleanest.length ? `<div class="aw-s ac-foot">Fewest incident points · ${aw.required}+ starts to qualify</div>` : '')}
+      ${card('MOST IMPROVED', picked(aw.improvedPick) + (improved.length ? list(improved) : empty(se.index === 0 ? 'Needs a previous season to compare against.' : 'No driver has moved up from last season yet.')), improved.length ? `<div class="aw-s ac-foot">Spots gained vs. last season’s standings</div>` : '')}
+      ${card('ROOKIE OF THE YEAR', picked(aw.rookiePick) + (rookies.length ? list(rookies) : empty(ch && ch.rows.length ? `No rookie can reach ${ch.required} races this season.` : 'No rookies named for this season yet.')), ch && ch.rows.length ? `<div class="aw-s ac-foot">Rookie points are separate from race points.<br><a class="hub-link" href="#rookies">See the rookie chase &rsaquo;</a></div>` : '')}
     </div>
     <details class="aw-rules"><summary>How awards are decided</summary><ul>
       <li><b>Season title:</b> most points after the final race.</li>
       <li><b>Champion of the Year:</b> the same driver wins the title in all ${L.cfg.seasonsPerYear} seasons of the calendar year.</li>
       <li><b>Cleanest driver:</b> fewest total incident points, with at least ${aw.required} of ${aw.seasonLen} races run, or chosen by the league.</li>
       <li><b>Most improved:</b> biggest climb in the standings from last season (at least half the races run in both seasons), or chosen by the league.</li>
-      <li><b>Rookie of the year:</b> best-placed driver with no earlier racing history in the league, or chosen by the league.</li>
+      <li><b>Rookie of the year:</b> the first-year driver with the most rookie points, a separate score from race points (rookies are ranked against each other in every race, plus win, top 5 and pole bonuses), with at least ${L.cfg.awards.rookieMinRaces} of ${aw.seasonLen} races run, or chosen by the league.</li>
     </ul></details></div>`;
 }
 
 function hubTiles(se){
   const ranked = se ? se.standings.filter(s => s.standing != null) : [];
   const teams = se && L.teams.length ? buildTeams().filter(t => t.standing) : [];
-  const dd = se && L.cfg.dash.enabled ? getDash(se.id) : null;
-  const dashLine = !L.cfg.dash.enabled ? 'Not running this season'
-    : !se ? `$${fmt(L.cfg.dash.pot)} · final ${L.cfg.dash.finalRaces} races`
-    : dd.state === 'notStarted' ? `Starts at Race ${dd.startWeek} · $${fmt(L.cfg.dash.pot)}`
+  const dcf = se ? se.dashCfg : L.cfg.dash;
+  const dd = se && dcf.enabled ? getDash(se.id) : null;
+  const dashLine = !dcf.enabled ? 'Not running this season'
+    : !se ? `$${fmt(dcf.pot)} · final ${dcf.finalRaces} races`
+    : dd.state === 'notStarted' ? `Starts at Race ${dd.startWeek} · $${fmt(dcf.pot)}`
     : dd.state === 'ok' ? (dd.provisional ? 'Live now · projected payouts' : 'Final payouts are in') : '';
   const tile = (hash, icon, title, info) => `
     <a class="hub-tile" href="#${hash}">
@@ -1882,7 +2021,7 @@ function hubTiles(se){
     <div class="hub-tiles">
       ${tile('drivers', '🏁', 'Driver Standings', ranked.length ? `Leader: <b>${esc(ranked[0].d.name)}</b> · ${fmt(ranked[0].points)} pts` : 'Appears after the first race')}
       ${tile('teams', '👥', 'Team Standings', teams.length ? `Leading: <b>${esc(teams[0].name)}</b> · ${fmt(teams[0].points)} pts` : (L.teams.length ? 'Appears after the first race' : 'Teams are being set up'))}
-      ${tile('dash', '💰', 'The Dash For Cash', dashLine)}
+      ${dashOn() ? tile('dash', '💰', 'The Dash For Cash', dashLine) : ''}
     </div>`;
 }
 
@@ -1908,7 +2047,7 @@ function renderHome(){
   const race = se.races[se.races.length - 1];
   const story = raceStory(se, race), season = seasonStory(se);
   const f = story.f;
-  const pct = Math.min(100, Math.round(se.raceCount / L.cfg.racesPerSeason * 100));
+  const pct = Math.min(100, Math.round(se.raceCount / se.length * 100));
   const ranked = se.standings.filter(s => s.standing != null);
   const teams = L.teams.length ? buildTeams().filter(t => t.standing) : [];
   const upcoming = upcomingRaces(), nextRace = upcoming[0] || null;
@@ -1967,14 +2106,14 @@ function renderHome(){
   }).join('');
 
   // Dash For Cash watch
-  const dc = L.cfg.dash;
+  const dc = se.dashCfg;
   let dashBody = '';
   if (dc.enabled){
     const dd = getDash(se.id), cut = dc.base.length, lastIn = ranked[cut - 1], firstOut = ranked[cut];
     if (dd.state === 'notStarted'){
       const k = dd.startWeek - se.raceCount;
       dashBody = `<div class="dw-big">${k <= 1 ? 'Starts next race' : plural(k, 'race') + ' to go'}</div>
-        <div class="dw-sub">Races ${dd.startWeek}–${L.cfg.racesPerSeason} pay a $${fmt(dc.pot)} pool to the top ${cut}.</div>
+        <div class="dw-sub">Races ${dd.startWeek}–${se.length} pay a $${fmt(dc.pot)} pool to the top ${cut}.</div>
         ${lastIn ? `<div class="lead-row"><span>Last in the money</span><span>${dLink(lastIn.d)} <b>${fmt(lastIn.points)}</b></span></div>` : ''}
         ${firstOut ? `<div class="lead-row"><span>First out</span><span>${dLink(firstOut.d)} <b>${fmt(firstOut.points)}</b></span></div>
         <div class="lead-row"><span>Bubble gap</span><span><b>${lastIn.points - firstOut.points}</b> pts</span></div>` : ''}`;
@@ -2002,7 +2141,7 @@ function renderHome(){
       ${teams.map(t => `<div class="lead-row"><span>${t.standing}. ${tLink(t)}</span><span><b>${fmt(t.points)}</b> pts${t.wins ? ' · ' + plural(t.wins, 'win') : ''}</span></div>`).join('')}</div>` : ''}
     <div class="hub-panel"><div class="hp-title">SEASON AT A GLANCE</div>
       <div class="glance">
-        <div><b>${se.raceCount}/${L.cfg.racesPerSeason}</b><span>Races run</span></div><div><b>${ranked.length}</b><span>Drivers raced</span></div>
+        <div><b>${se.raceCount}/${se.length}</b><span>Races run</span></div><div><b>${ranked.length}</b><span>Drivers raced</span></div>
         <div><b>${distinct}</b><span>${distinct === 1 ? 'Winner' : 'Different winners'}</span></div><div><b>${fmt(+(sumOf(se.standings, s => s.inc) / Math.max(1, se.raceCount)).toFixed(1))}</b><span>Incident pts / race</span></div>
         <div><b>${fmt(sumOf(ranked, s => s.lapsRun))}</b><span>Laps run</span></div><div><b>${fmt(sumOf(se.standings, s => s.inc))}</b><span>Total incident pts</span></div>
       </div></div>`;
@@ -2020,9 +2159,9 @@ function renderHome(){
         <div class="hh-left">
           <h1>${esc(L.cfg.leagueName)}</h1>
           <div class="hub-progress"><div class="hub-bar" style="width:${pct}%"></div></div>
-          <div class="hub-sub">Race ${se.raceCount} of ${L.cfg.racesPerSeason}${se.complete ? ' · season complete' : ''} · latest: ${esc(shortTrack(race.track))} · ${shortDate(race.date)}</div>
+          <div class="hub-sub">Race ${se.raceCount} of ${se.length}${se.complete ? ' · season complete' : ''} · latest: ${esc(shortTrack(race.track))} · ${shortDate(race.date)}</div>
         </div>
-        ${nextRace ? `<div class="hh-next"><div class="hn-label">${nextRace.date === todayISO() ? 'RACE DAY' : 'NEXT UP'}</div><div class="hn-track">${esc(nextRace.track)}</div><div class="hn-meta">${fmtDay(nextRace.date)}${!se.complete && se.raceCount < L.cfg.racesPerSeason ? ` · Race ${se.raceCount + 1} of ${L.cfg.racesPerSeason}` : ''}</div></div>` : ''}
+        ${nextRace ? `<div class="hh-next"><div class="hn-label">${nextRace.date === todayISO() ? 'RACE DAY' : 'NEXT UP'}</div><div class="hn-track">${esc(nextRace.track)}</div><div class="hn-meta">${fmtDay(nextRace.date)}${!se.complete && se.raceCount < se.length ? ` · Race ${se.raceCount + 1} of ${se.length}` : ''}</div></div>` : ''}
       </div>
       ${scheduleSection()}
     </div>
@@ -2131,12 +2270,18 @@ function renderTeams(sortKey){
     return;
   }
   setIntro('Team standings are the combined season points of every driver on the team. Click a team to open its page, or a driver in a roster to choose their season or career stats.');
-  const teams = buildTeams().sort(TEAM_SORTS[sortKey].fn);
+  const active = activeTeamIds(), teams = buildTeams().filter(t => active.has(t.id)).sort(TEAM_SORTS[sortKey].fn);
+  if (!teams.length){
+    setIntro('');
+    setApp(`${viewToggle('teams')}${emptyState('No active teams', 'No teams are racing in the current season yet. Past teams are in League History &rarr; Team History.')}`);
+    return;
+  }
   setApp(`
     ${viewToggle('teams')}
     <div class="list-header"><h1>Team Stats</h1></div>
     ${sortControl(TEAM_SORTS[sortKey].label, Object.keys(TEAM_SORTS).map(k => [k, TEAM_SORTS[k].label.replace('Sort: ', '')]))}
-    <div class="team-list">${teams.map(teamCardHTML).join('')}</div>`);
+    <div class="team-list">${teams.map(teamCardHTML).join('')}</div>
+    <p class="hist-sub" style="margin-top:16px">Showing the teams racing this season. Looking for a past team? See <a class="hub-link" href="#history-teams">League History &rsaquo; Team History</a>.</p>`);
   document.querySelectorAll('.team-list .team-row').forEach(el => {
     el.classList.add('clickable');
     el.addEventListener('click', () => { go('team-' + el.dataset.id); });
@@ -2229,6 +2374,7 @@ function renderTeamHistory(id){
         ${tile(fmt(all.points), 'Total Combined Points')}${tile(fmt(all.wins), 'Wins')}${tile(fmt(all.top5), 'Top 5s')}
         ${tile(fmt(all.top10), 'Top 10s')}${tile(fmt(all.poles), 'Poles')}${tile(fmt(all.inc), 'Incident Points')}${tile(fmt(all.dnfs), 'DNFs')}
       </div>
+      ${dashEver() ? `
       <div class="hist-h" style="border-color:${esc(t.color)}">THE DASH FOR CASH · ALL-TIME TEAM RESULTS</div>
       <div class="totals-grid">
         ${tile(dash.count, 'Times A Driver Made The Tournament')}
@@ -2238,11 +2384,209 @@ function renderTeamHistory(id){
       </div>
       <div class="hist-h" style="border-color:${esc(t.color)}">DRIVERS WHO WERE IN THE MONEY</div>
       ${dashTable}
+      ` : ''}
       <div class="hist-h" style="border-color:${esc(t.color)}">CURRENT DRIVERS</div>
       ${table(current)}
       <div class="hist-h" style="border-color:${esc(t.color)}">HISTORIC DRIVERS</div>
       ${table(past)}
     </div>`);
+}
+
+/* ---------------------------- League History pages ---------------------------- */
+const HISTORY_PAGES = [
+  ['league', 'League History', 'Every season: champions and award winners'],
+  ['records', 'League Records', 'All-time driver, season and single-race records'],
+  ['teamrecords', 'Team Records', 'All-time team totals and records'],
+  ['teams', 'Team History', 'Each team’s drivers, results and Dash earnings'],
+  ['rules', 'Rule Changes', 'How the league rules have changed over time'],
+];
+function histShell(key, inner, opt = {}){
+  const page = HISTORY_PAGES.find(p => p[0] === key);
+  setApp(`${viewToggle('history')}
+    <div class="hist-page">
+      ${key ? `<div class="back-row"><button class="back-link" onclick="go('${opt.back || 'history'}')">&larr; ${esc(opt.backLabel || 'League History menu')}</button></div>` : ''}
+      <div class="list-header"><h1>${key ? esc(opt.title || page[1]) : 'League History'}</h1></div>
+      ${inner}
+    </div>`);
+}
+function renderHistory(sub){
+  setIntro('');
+  if (sub && sub.indexOf('records-') === 0) return histRecordDetail(sub.slice(8));
+  switch (sub){
+    case 'league':      return histLeague();
+    case 'records':     return histRecords();
+    case 'teamrecords': return histTeamRecords();
+    case 'teams':       return histTeams();
+    case 'rules':       return histRules();
+    default:            return histMenu();
+  }
+}
+function histMenu(){
+  histShell('', `<p class="hist-sub">Choose a section.</p>
+    <div class="hist-menu">${HISTORY_PAGES.map(p => `<button class="hist-card" onclick="go('history-${p[0]}')"><span class="hc-t">${esc(p[1])}</span><span class="hc-d">${esc(p[0] === 'teams' && !dashEver() ? 'Each team’s drivers and results' : p[2])}</span></button>`).join('')}</div>`);
+}
+const histTile = (n, l) => `<div class="tot"><div class="n">${n}</div><div class="l">${l}</div></div>`;
+const histTable = (head, rows, empty) => rows.length ? `<div class="drivers-wrap" style="margin-bottom:26px"><table class="drivers-table"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>` : `<p class="hist-sub" style="margin:0 0 26px">${empty}</p>`;
+
+// ---- League History: season by season ----
+function histLeague(){
+  if (!L.seasons.length){ histShell('league', emptyState('No history yet', 'Seasons will appear here once races have been run.')); return; }
+  const raced = L.drivers.filter(d => d.rows.length);
+  const winners = raced.filter(d => d.rows.some(r => r.finish === 1)).length;
+  const champs = new Set(L.seasons.filter(se => se.complete && se.standings[0]).map(se => se.standings[0].d.id).concat(L.priorTitles.map(x => x.d.id))).size;
+  const picked = (pick, d) => pick && pick.d ? dLink(pick.d) : '<span class="dim">—</span>';
+  const rows = [];
+  [...L.seasons].sort((a, b) => b.year - a.year || b.index - a.index).forEach(se => {
+    const aw = se.awards || {}, done = se.complete && se.standings[0];
+    const cl = aw.cleanestPick && aw.cleanestPick.manual ? aw.cleanestPick : (aw.cleanest || []).find(x => x.qualified);
+    const champCell = done ? `${dLink(se.standings[0].d)} <small class="dim">${fmt(se.standings[0].points)} pts</small>`
+      : se.standings[0] && se.standings[0].standing != null ? `<span class="dim">In progress · leader ${esc(se.standings[0].d.name)}</span>` : '<span class="dim">—</span>';
+    rows.push({ year: se.year, order: se.index, html: `<tr><td class="c-name">${esc(se.name)}</td><td>${se.year}</td><td>${se.raceCount}</td><td>${champCell}</td>
+      <td>${done ? picked(cl) : '<span class="dim">—</span>'}</td><td>${done ? picked(aw.improvedPick) : '<span class="dim">—</span>'}</td><td>${done ? picked(aw.rookiePick) : '<span class="dim">—</span>'}</td></tr>` });
+  });
+  L.priorTitles.forEach(x => rows.push({ year: x.year, order: -1, html: `<tr><td class="c-name">${esc(x.season || 'Earlier season')}</td><td>${x.year}</td><td><span class="dim">—</span></td><td>${dLink(x.d)} <small class="dim">no race data</small></td><td><span class="dim">—</span></td><td><span class="dim">—</span></td><td><span class="dim">—</span></td></tr>` }));
+  rows.sort((a, b) => b.year - a.year || b.order - a.order);
+  const years = [...new Set(L.seasons.map(se => se.year))].sort((a, b) => b - a);
+  const cy = years.map(y => ({ y, ds: L.drivers.filter(d => d.champion.includes(String(y))) })).filter(x => x.ds.length);
+  histShell('league', `
+    <div class="totals-grid">${histTile(L.seasons.length, 'Seasons')}${histTile(fmt(sumOf(L.seasons, se => se.raceCount)), 'Races Run')}${histTile(raced.length, 'Drivers All-Time')}${histTile(winners, 'Different Race Winners')}${histTile(champs, 'Different Season Champions')}</div>
+    <div class="hist-h">SEASON BY SEASON</div>
+    ${histTable(['Season', 'Year', 'Races', 'Season Champion', 'Cleanest Driver', 'Most Improved', 'Rookie Of The Year'], rows.map(r => r.html), 'No seasons yet.')}
+    <div class="hist-h">CHAMPION OF THE YEAR</div>
+    ${histTable(['Year', 'Champion'], cy.map(x => `<tr><td class="c-name">${x.y}</td><td>${x.ds.map(d => dLink(d)).join(', ')}</td></tr>`), 'No driver has won every season of a year yet.')}`);
+}
+
+// ---- League Records: drivers ----
+function histRecTable(title, rows){
+  const shown = rows.filter(r => r[1]), clickable = shown.some(r => r[5]);
+  const body = shown.map(r => {
+    const go_ = r[5] ? ` class="rec-row" tabindex="0" onclick="go('history-records-${r[5]}')" onkeydown="if(event.key==='Enter')go('history-records-${r[5]}')"` : '';
+    return `<tr${go_}><td class="c-name">${esc(r[0])}</td><td>${r[4] === 'team' ? teamLink(r[1]) : dLink(r[1])}</td><td class="c-pts">${r[2]}</td><td class="dim">${r[3] || ''}</td>${clickable ? `<td class="rec-go">${r[5] ? '&rsaquo;' : ''}</td>` : ''}</tr>`;
+  }).join('');
+  return body ? `<div class="hist-h">${title}</div><div class="drivers-wrap" style="margin-bottom:26px"><table class="drivers-table"><thead><tr><th>Record</th><th>Holder</th><th>Value</th><th>Details</th>${clickable ? '<th></th>' : ''}</tr></thead><tbody>${body}</tbody></table></div>` : '';
+}
+const teamLink = (t) => `<a class="hub-link" href="#teamhistory-${esc(t.id)}"><span class="team-dot" style="background:${esc(t.color || '#888')}"></span>${esc(t.name)}</a>`;
+function bestOf(list, f, dir){
+  let best = null;
+  list.forEach(x => { const v = f(x); if (v == null || isNaN(v)) return; if (!best || (dir === 'low' ? v < best.v : v > best.v)) best = { x, v }; });
+  return best;
+}
+// Every league record as a ranked list, so the overview shows #1 and each record opens its full ranking.
+function recordDefs(){
+  const people = L.drivers.filter(d => d.rows.length).map(d => ({ d, a: aggregate(d.rows) }));
+  const defs = [];
+  const add = (key, group, label, entries) => defs.push({ key, group, label, entries });
+  const finish = (entries, opt) => {
+    entries = entries.filter(e => e.v != null && !isNaN(e.v) && (opt.dir === 'low' || e.v > 0));
+    entries.sort((a, b) => opt.dir === 'low' ? a.v - b.v : b.v - a.v);
+    entries.forEach(e => { e.text = opt.fmt ? opt.fmt(e.v) : fmt(e.v); });
+    return entries.slice(0, 50);
+  };
+  const career = (key, label, f, opt = {}) => {
+    const pool = opt.min ? people.filter(p => p.a.races >= opt.min) : people;
+    add(key, 'Career records', label + (opt.min ? ` (min. ${opt.min} races)` : ''), finish(pool.map(p => ({ d: p.d, v: f(p), detail: `${p.a.races} races` })), opt));
+  };
+  career('c-wins', 'Most career wins', p => p.a.wins); career('c-points', 'Most career points', p => p.a.points);
+  career('c-top5', 'Most top 5 finishes', p => p.a.top5); career('c-top10', 'Most top 10 finishes', p => p.a.top10);
+  career('c-poles', 'Most poles', p => p.a.poles); career('c-led', 'Most laps led', p => p.a.lapsLed);
+  career('c-streak', 'Longest win streak', p => p.a.bestStreak, { fmt: v => `${v} in a row` });
+  career('c-races', 'Most races entered', p => p.a.races);
+  career('c-titles', 'Most season titles', p => p.d.titles.length); career('c-champ', 'Most Champion of the Year awards', p => p.d.champion.length);
+  career('c-avgfin', 'Best average finish', p => p.a.avgFinish, { dir: 'low', min: 5, fmt: v => v.toFixed(1) });
+  career('c-inc', 'Fewest incident points per race', p => p.a.incRace, { dir: 'low', min: 5, fmt: v => v.toFixed(2) });
+  const seasonPool = [];
+  L.seasons.forEach(se => se.standings.forEach(st => { if (st.races > 0) seasonPool.push({ se, st }); }));
+  const seas = (key, label, f) => add(key, 'Single-season records', label, finish(seasonPool.map(x => ({ d: x.st.d, v: f(x), detail: esc(x.se.name) })), {}));
+  seas('s-points', 'Most points in a season', x => x.st.points); seas('s-wins', 'Most wins in a season', x => x.st.wins);
+  seas('s-top5', 'Most top 5s in a season', x => x.st.top5); seas('s-led', 'Most laps led in a season', x => x.st.lapsLed);
+  const rowPool = [];
+  people.forEach(p => p.d.rows.forEach(r => rowPool.push({ d: p.d, r })));
+  const race = (key, label, f, opt = {}, filter) => add(key, 'Single-race records', label,
+    finish((filter ? rowPool.filter(filter) : rowPool).map(x => ({ d: x.d, v: f(x.r), detail: `${esc(x.r.track)} · ${esc(seasonLabel(x.r.seasonId))}` })), opt));
+  race('r-points', 'Most points in a race', r => r.points); race('r-led', 'Most laps led in a race', r => r.lapsLed);
+  race('r-comeback', 'Biggest comeback (start to finish)', r => r.start - r.finish, { fmt: v => `${v} spots` }, x => !x.r.dnf);
+  race('r-inc', 'Most incident points in a race', r => r.inc);
+  race('r-deep', 'Win from the deepest start', r => r.finish === 1 ? r.start : 0, { fmt: v => `Started ${ordinal(v)}` });
+  return defs;
+}
+function histRecords(){
+  const defs = recordDefs();
+  if (!L.drivers.some(d => d.rows.length)){ histShell('records', emptyState('No records yet', 'Records appear once races have been run.')); return; }
+  const group = (title) => histRecTable(title, defs.filter(d => d.group === title).map(d => { const e = d.entries[0]; return [d.label, e ? e.d : null, e ? e.text : '', e ? e.detail : '', undefined, d.key]; }));
+  histShell('records', `<p class="hist-sub">Season records include the season in progress. Click a record to see the full ranking.</p>${group('Career records')}${group('Single-season records')}${group('Single-race records')}`);
+}
+function histRecordDetail(key){
+  const defs = recordDefs(), def = defs.find(d => d.key === key);
+  if (!def){ histRecords(); return; }
+  let rank = 0, prev = null;
+  const rows = def.entries.map((e, i) => { if (prev === null || e.v !== prev) rank = i + 1; prev = e.v;
+    return `<tr class="${rank === 1 ? 'rec-top' : ''}"><td class="c-pts">${rank}</td><td class="c-name">${dLink(e.d)}</td><td class="c-pts">${e.text}</td><td class="dim">${e.detail || ''}</td></tr>`; });
+  const groups = ['Career records', 'Single-season records', 'Single-race records'];
+  const options = groups.map(g => `<optgroup label="${g}">${defs.filter(d => d.group === g).map(d => `<option value="${d.key}"${d.key === key ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}</optgroup>`).join('');
+  histShell('records', `
+    <div class="rec-pick"><label>Record <select onchange="go('history-records-' + this.value)">${options}</select></label></div>
+    <p class="hist-sub" style="margin:0 0 14px">${esc(def.group)} · ranked best to worst</p>
+    ${rows.length ? `<div class="drivers-wrap" style="margin-bottom:26px"><table class="drivers-table"><thead><tr><th>#</th><th>Driver</th><th>Value</th><th>Details</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+      ${def.entries.length >= 50 ? '<p class="hist-sub">Top 50 shown.</p>' : ''}` : '<p class="hist-sub">Nothing to rank yet.</p>'}`,
+    { back: 'history-records', backLabel: 'League Records', title: def.label });
+}
+
+// ---- Team Records ----
+function histTeamData(){
+  const bySeason = new Map();
+  L.drivers.forEach(d => d.rows.forEach(r => { if (!r.teamId) return; const k = r.teamId + '|' + r.seasonId; const o = bySeason.get(k) || { teamId: r.teamId, seasonId: r.seasonId, points: 0, wins: 0 }; o.points += r.points; if (r.finish === 1) o.wins++; bySeason.set(k, o); }));
+  const teams = L.teams.map(t => {
+    const h = getTeamHistory(t.id), tot = h.reduce((a, e) => { Object.keys(a).forEach(k => { a[k] += e.totals[k]; }); return a; }, emptyTotals());
+    return { t, h, tot, drivers: new Set(h.map(e => e.d.id)).size, titles: sumOf(h, e => e.titles.length), champs: sumOf(h, e => e.champion.length), dash: teamDashStats(t.id) };
+  });
+  return { teams, seasons: [...bySeason.values()] };
+}
+function histTeamRecords(){
+  const { teams, seasons } = histTeamData(), active = teams.filter(x => x.tot.races > 0);
+  if (!active.length){ histShell('teamrecords', emptyState('No team records yet', 'Team records appear once teams have raced.')); return; }
+  const rec = (label, f, fm, detail) => { const b = bestOf(active, f); return b && b.v > 0 ? [label, b.x.t, fm ? fm(b.v) : fmt(b.v), detail ? detail(b.x) : '', 'team'] : [label, null]; };
+  const allTime = [
+    rec('Most all-time points', x => x.tot.points), rec('Most wins', x => x.tot.wins), rec('Most top 5 finishes', x => x.tot.top5), rec('Most top 10 finishes', x => x.tot.top10),
+    rec('Most poles', x => x.tot.poles), rec('Most season titles (by its drivers)', x => x.titles), rec('Most Champion of the Year awards', x => x.champs),
+    ...(dashEver() ? [rec('Most Dash For Cash money earned', x => x.dash.totalC, v => money(v))] : []), rec('Most drivers used', x => x.drivers, null, x => `${x.tot.races} race entries`),
+  ].map(r => r);
+  const sb = (label, f, fm) => { const b = bestOf(seasons, f); const t = b && L.teamById[b.x.teamId]; return b && b.v > 0 && t ? [label, t, fm ? fm(b.v) : fmt(b.v), esc(seasonLabel(b.x.seasonId)), 'team'] : [label, null]; };
+  const seasonRecs = [sb('Most points in a season', x => x.points), sb('Most wins in a season', x => x.wins)];
+  const rows = [...active].sort((a, b) => b.tot.points - a.tot.points).map(x => `<tr><td class="c-name">${teamLink(x.t)}</td><td>${x.drivers}</td><td class="c-pts">${fmt(x.tot.points)}</td><td>${x.tot.wins}</td><td>${x.tot.top5}</td><td>${x.tot.top10}</td><td>${x.tot.poles}</td><td>${x.tot.inc}</td><td>${x.tot.dnfs}</td><td>${x.titles}</td>${dashEver() ? `<td>${money(x.dash.totalC)}</td>` : ''}</tr>`);
+  histShell('teamrecords', `${histRecTable('ALL-TIME TEAM RECORDS', allTime)}${histRecTable('SINGLE-SEASON TEAM RECORDS', seasonRecs)}
+    <div class="hist-h">ALL-TIME TEAM TOTALS</div>
+    ${histTable(['Team', 'Drivers', 'Points', 'Wins', 'Top 5s', 'Top 10s', 'Poles', 'Incidents', 'DNFs', 'Titles', ...(dashEver() ? ['Dash Earned'] : [])], rows, 'No team has raced yet.')}`);
+}
+
+// ---- Team History: one card per team, linking to its full history page ----
+function histTeams(){
+  const { teams } = histTeamData();
+  if (!teams.length){ histShell('teams', emptyState('No teams yet', 'No teams have been set up for this league yet.')); return; }
+  const active = activeTeamIds();
+  const lastSeason = (t) => { let best = null; L.drivers.forEach(d => d.rows.forEach(r => { if (r.teamId === t.id){ const se = L.seasonById[r.seasonId]; if (se && (!best || se.index > best.index)) best = se; } })); return best; };
+  const card = (x, isActive) => { const last = lastSeason(x.t); return `
+    <div class="hist-team${isActive ? '' : ' past'}" style="border-left-color:${esc(x.t.color || '#888')}">
+      <div class="ht-name">${esc(x.t.name)} <span class="team-tag${isActive ? ' on' : ''}">${isActive ? 'ACTIVE' : 'PAST TEAM'}</span></div>
+      <div class="ht-stats">${isActive ? '' : (last ? `Last raced in ${esc(last.name)} · ` : 'No races yet · ')}${x.drivers} driver${x.drivers === 1 ? '' : 's'} all-time · ${fmt(x.tot.points)} pts · ${x.tot.wins} win${x.tot.wins === 1 ? '' : 's'}${x.titles ? ` · ${x.titles} title${x.titles === 1 ? '' : 's'}` : ''}</div>
+      <div class="ht-btns"><button class="back-link" onclick="go('teamhistory-${esc(x.t.id)}')">View history &rarr;</button><button class="back-link" onclick="go('team-${esc(x.t.id)}')">Team page</button></div>
+    </div>`; };
+  const cur = teams.filter(x => active.has(x.t.id)).sort((a, b) => b.tot.points - a.tot.points);
+  const past = teams.filter(x => !active.has(x.t.id)).sort((a, b) => { const la = lastSeason(a.t), lb = lastSeason(b.t); return (lb ? lb.index : -1) - (la ? la.index : -1) || b.tot.points - a.tot.points; });
+  histShell('teams', `<p class="hist-sub">Every team’s drivers, results${dashEver() ? ' and Dash For Cash earnings' : ''}.</p>
+    <div class="hist-h">CURRENT TEAMS <span class="dim" style="font-weight:400;letter-spacing:0">${cur.length}</span></div>
+    ${cur.length ? `<div class="hist-teams">${cur.map(x => card(x, true)).join('')}</div>` : '<p class="hist-sub" style="margin:0 0 24px">No teams are racing in the current season yet.</p>'}
+    ${past.length ? `<div class="hist-h">PAST TEAMS <span class="dim" style="font-weight:400;letter-spacing:0">${past.length}</span></div>
+    <p class="hist-sub" style="margin-top:0">Teams that are not racing this season.</p>
+    <div class="hist-teams">${past.map(x => card(x, false)).join('')}</div>` : ''}`);
+}
+
+// ---- Rule Changes: kept by the league admin ----
+function histRules(){
+  const list = (DATA.ruleChanges || []).filter(x => x && (x.title || x.text)).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const day = (iso) => { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : ''; };
+  histShell('rules', list.length
+    ? `<p class="hist-sub">Newest first. The current rules are on the Rules tab.</p>` + list.map(x => `<div class="rc-card"><div class="rc-date">${esc(day(x.date))}</div><div class="rc-title">${esc(x.title || 'Rule change')}</div><div class="rc-text">${esc(x.text || '')}</div></div>`).join('')
+    : `<p class="hist-sub">No rule changes have been recorded yet.</p>`);
 }
 
 let dataLoaded = false;   // true once a league-data.json has been read in this session
@@ -2256,14 +2600,106 @@ function rebuild(){
 /* ------------------------------ boot and routing ------------------------------ */
 function normalizeData(d){
   d = d || {};
-  return { config: d.config || {}, teams: Array.isArray(d.teams) ? d.teams : [], seasons: d.seasons || {}, drivers: d.drivers || {}, schedule: Array.isArray(d.schedule) ? d.schedule : [], priorTitles: Array.isArray(d.priorTitles) ? d.priorTitles : [], races: Array.isArray(d.races) ? d.races : [] };
+  return { config: d.config || {}, teams: Array.isArray(d.teams) ? d.teams : [], seasons: d.seasons || {}, drivers: d.drivers || {}, schedule: Array.isArray(d.schedule) ? d.schedule : [], priorTitles: Array.isArray(d.priorTitles) ? d.priorTitles : [], ruleChanges: Array.isArray(d.ruleChanges) ? d.ruleChanges : [], races: Array.isArray(d.races) ? d.races : [] };
 }
 let loadError = '';
 
 /* ------------------------------ Rules page ------------------------------ */
+/* ---- Rulebook text (DV8 Racing League Driver Rules and Expectations, revised 6/1/2026) ---- */
+const RULEBOOK_REVISED = 'June 1, 2026';
+const RULE_GROUPS = [
+  { id: 'server', title: 'SERVER RULES', intro: 'Who can race, and what is expected of every driver in a DV8 server.', items: [
+    ['Sporting Code', 'The iRacing Sporting Code applies in every DV8 league server. Breaking it, or a DV8 rule, can lead to a warning, a suspension and/or expulsion from the league.'],
+    ['Age', 'Every registered driver must be at least <b>18 years old</b>.'],
+    ['iRating', 'To be accepted, a driver needs an iRating between <b>1250 and 4500</b>. Once in the league, a driver may not fall below <b>1200</b> or go above <b>4700</b>. A driver outside those ranges cannot take part in any league race. Exceptions only with League Admin approval.'],
+    ['Retaliation', '<b>Zero tolerance.</b> Retaliation means immediate removal from the race server and, more than likely, expulsion from the league.'],
+    ['Field size', 'Maximum of <b>35 cars</b> per race. Practice may let more drivers in, but if more than 35 join, only the 35 fastest qualifying times make the race. Special events set their field size one event at a time.'],
+    ['Custom paint', 'Custom paint schemes are allowed if they follow the iRacing Custom Paint Policy. Paint schemes that advertise any other iRacing league are prohibited.'],
+    ['Stamped numbers', 'Stamped-number paint schemes must match the driver’s assigned league number. A mismatch earns a warning. A driver who shows up to a race after a warning is disqualified until it is fixed.'],
+    ['Registration', 'Every driver must complete the registration process to take part.'],
+    ['Communications', 'A <b>working microphone</b> is required, and drivers must be in a DV8 Racing League Discord voice channel while in a race server. Without voice, Race Admins use their best judgement on action to take (EOLs, black flags and so on).'],
+    ['Substitute drivers', 'Using a substitute driver in any league session is <b>strictly prohibited</b>.'],
+    ['Roster participation', 'A driver on the active roster who has not raced in <b>60 days</b> may lose their number. A driver who skipped the most recent league series can be removed from the active roster, unless they registered within the past <b>90 days</b>. “Legacy Members” may get an exception to both.'],
+    ['Final decisions', 'All league decisions are <b>final</b>.'],
+  ] },
+  { id: 'race', title: 'TRACK & RACE RULES', intro: 'Starts, restarts, damaged cars and other racing procedures.', items: [
+    ['Starts & restarts', 'The first start is on the Chief Starter’s green flag. After the first caution, the leader chooses the lane and must commit before turn 1 by calling <b>“One To Green”</b>, and then controls every restart. On tracks with a restart zone the leader must restart inside it, not before, and may go as soon as they enter it or wait for the green. Without a restart zone, the leader may restart once the pace vehicle has cleared the track. iRacing governs passing, but <b>all drivers must hold their lane until after the start/finish line</b>, which includes not using the apron or dipping below the solid white/yellow line.'],
+    ['Damaged cars', 'A driver who can’t keep reasonable lap times or safe control because of damage may be asked by an admin to pit and attempt repairs. If the car is still too slow, the driver must clear the racing surface or risk disqualification.'],
+    ['Impaired cars', 'Never push another car. If you do, <b>both drivers get an EOL penalty</b>. Under caution, a car that can’t move under its own power must pull over and tow immediately. Staying out on the apron, racing surface or in the pits outside a box means disqualification for the rest of the race and possible admin review.'],
+    ['Intentional yellow', 'Causing a caution by stopping on the track, parking on the apron or other avoidable actions can mean disqualification and further penalties, including race suspensions, after admin review.'],
+    ['Superspeedways', 'At Talladega, Daytona and Echo Park, passing below the yellow line to gain a position in normal race conditions is <b>strictly prohibited</b>. Give the position back immediately or risk disqualification. In qualifying, stay above the yellow line at all times.'],
+    ['Away from keyboard', 'If you need to step away, go to pit road and park in your pit stall. Stopping on the apron means you won’t be allowed back in your old position, and if it causes a caution you can be disqualified.'],
+  ] },
+  { id: 'caution', title: 'CAUTION & PIT ROAD RULES', intro: 'What to do under yellow and on pit road.', items: [
+    ['Catching the pace car', 'When a caution comes out, keep up race speed (as best you can) until you are near the pace car. The exception is avoiding the wreck. Catch the pacing field as soon as practical.'],
+    ['Pacing', 'Behind the pace car, stay on the racing surface unless you are entering or exiting the pits. Exemptions: avoiding a collision, letting the field pass when you are one or more laps down, or serving an EOL. Get back on the racing surface as soon as practical.'],
+    ['Can’t keep pace', 'If you can’t catch up or hold pace speed, tell an admin right away to get an EOL. That keeps other drivers from unnecessary “passing under yellow” black flags.'],
+    ['“One To Green”', 'With one lap left before the restart, tighten up in your assigned line, within <b>½–¾ of a car length</b> of the car in front, as you enter Turn 3.'],
+    ['Lucky dog', 'If you are the lucky dog candidate, say so on the radio and state that you will pass the field on the outside. Move to the front of the pack right behind the pace car and wait for the iRacing Black Box to tell you to pass it, wherever it tells you to position. If you cause contact on the way through, you face post-race penalties.'],
+    ['Pit road', 'Announce on the radio that you are pitting. Stay in the right lane until you are 3–4 boxes from your own. Extreme ghosting, such as cutting the corner on a dog-leg pit road and driving through cars in their boxes, earns an EOL penalty.'],
+  ] },
+  { id: 'conduct', title: 'DRIVER CONDUCT & PENALTIES', intro: 'How drivers are expected to behave, and what happens when they don’t.', items: [
+    ['Respect', 'Be respectful to every driver and admin in a DV8 server, in Discord and on social media. No arguing, insults or profanity toward other drivers. Losing your composure can mean a muted chat, disqualification and/or future race suspensions.'],
+    ['Reckless behavior', 'Careless or reckless driving earns a warning. If it continues after the warning, the driver may be disqualified.'],
+    ['Reporting an incident', 'Fill out the <b>Driver Incident Form</b> in the Incident Reporting section of Discord, or ask for a review in the post-race Incident Review. Admins are in the “incident review” channel after each race. Drivers involved in an incident should talk it over <b>privately after the race</b>. Aggressively confronting another driver during a race or in the Discord server is prohibited. Accidents happen in racing.'],
+    ['Penalty levels', 'All penalties are at the League Admins’ discretion:<br><b>Level 1</b> – penalty applied to the following race.<br><b>Level 2</b> – 1 to 2 race suspension.<br><b>Level 3</b> – permanent ban from the league.'],
+  ] },
+  { id: 'incidents', title: 'ON-TRACK INCIDENTS', intro: 'Wrecks, rejoining and incident counts.', items: [
+    ['Be predictable', 'If you are in a wreck, try to regain control and avoid involving other drivers. Be predictable, for example by holding the brakes so the car doesn’t spin erratically.'],
+    ['Rejoining', 'If your car is in an awkward position after a wreck, let the field clear before trying to rejoin, so other drivers can pass safely.'],
+    ['Post-race review', 'League Admins review race cautions and black flag clears sometime in the week after the race. Replays are saved for at least <b>4 weeks</b>. Contact an admin to ask for a review of a specific incident.'],
+    ['Incident count', 'iRacing’s default penalties apply. At <b>17x</b> a driver gets a drive-through penalty. At <b>25x</b> the driver is disqualified from the race.'],
+  ] },
+  { id: 'flags', title: 'BLACK FLAGS', intro: 'Serving and clearing black flags.', items: [
+    ['Serving after a caution', 'If a caution comes out before you serve a black flag, iRacing will most likely make you serve it once green-flag racing resumes. Cross the start/finish line after the restart before serving it.'],
+    ['Clearing a black flag', 'A black flag can be cleared on request only when it came from something the driver couldn’t control, such as being forced into the pits and getting a speeding or safe/unsafe pit entry/exit flag, or passing under yellow while iRacing is telling you to wait for a driver who isn’t close (tell an admin before the green drops so an EOL can be issued). All other legitimate iRacing black flags stand.'],
+    ['Honor system', 'There is no dedicated Race Control Admin, so drivers must be honest about which flags they ask to clear. If post-race review shows a cleared flag was legitimate: <b>1st violation</b> – disqualified from the race with zero points toward the series standings. <b>2nd violation</b> – removed from the league.'],
+  ] },
+  { id: 'special', title: 'SPECIAL CONDITIONS', intro: 'What happens if the race is disrupted.', items: [
+    ['Server crash', 'If something unforeseen happens, such as a server crash or most racers disconnecting:<br><b>Less than 50% complete</b> – the session is remade at 75% of the full race distance and run immediately. The new session is announced in Discord 10 minutes before it starts.<br><b>More than 50% complete</b> – the race counts as official. The field at the time of the crash is frozen and that is the finishing order.'],
+  ] },
+];
+const ruleGroupHTML = (g) => `
+      <details class="rules-group" id="rg-${g.id}" open><summary class="hist-h">${g.title}</summary>
+        <div class="rules-card"><p class="dim" style="margin-bottom:6px">${g.intro}</p>
+          ${g.items.map(([t, d]) => `<div class="rule-item"><div class="ri-t">${t}</div><div class="ri-d">${d}</div></div>`).join('')}
+        </div></details>`;
+
+/* ---- Rookie of the Year chase page ---- */
+function renderRookies(){
+  setIntro('');
+  const se = L.current, aw = se && se.awards, ch = aw && aw.rookieChase;
+  const back = `<div class="back-row"><button class="back-link" onclick="go('${HOME}')">&larr; Home</button></div>`;
+  const wrap = (inner) => setApp(`${viewToggle('home')}<div class="hist-page">${back}<div class="list-header"><h1>Rookie of the Year Chase</h1></div>${inner}</div>`);
+  if (!se || !ch || !ch.rows.length){
+    wrap(emptyState('No rookies yet', 'No rookies have been named for this season. They are picked up automatically in a driver’s first season, or the league can list them in the admin.')); return;
+  }
+  const lead = ch.rows.find(r => r.viable && r.races > 0);
+  const manual = aw.rookiePick && aw.rookiePick.manual ? aw.rookiePick : null;
+  const sc = ROOKIE_SCORING, ord = (i) => i < sc.rank.length - 1 ? ordinal(i + 1) : `${ordinal(i + 1)} and below`;
+  const rows = ch.rows.map((r, i) => `<tr class="${lead && r === lead ? 'rec-top' : ''}"><td class="c-pts">${i + 1}</td><td class="c-name">${dLink(r.d)}</td><td class="c-pts">${fmt(r.points)}</td>
+    <td>${lead ? (r === lead ? '—' : '-' + fmt(lead.points - r.points)) : ''}</td><td>${r.races}</td><td>${r.beat}</td><td>${r.wins}</td><td>${r.top5}</td><td>${r.poles}</td>
+    <td>${r.qualified ? 'Eligible' : r.viable ? `<span class="dim">Needs ${plural(r.needs, 'more race')}</span>` : '<span class="dim">Out of reach</span>'}</td></tr>`).join('');
+  const cols = se.races.map(r => `<th title="${esc(r.track)}">R${r.week}</th>`).join('');
+  const grid = ch.rows.map(r => `<tr><td class="c-name">${dLink(r.d)}</td>${se.races.map(x => r.perRace[x.id] ? `<td title="${esc(x.track)}: ${r.perRace[x.id].base} + ${r.perRace[x.id].bonus} bonus">${r.perRace[x.id].pts}</td>` : '<td class="dim">—</td>').join('')}<td class="c-pts">${fmt(r.points)}</td></tr>`).join('');
+  wrap(`
+    <p class="hist-sub">${esc(se.name)} · ${se.raceCount} of ${aw.seasonLen} races run · rookies are ranked against each other in every race</p>
+    ${manual ? `<div class="rules-card"><b>The league has named ${dLink(manual.d)} Rookie of the Year.</b> The standings below show the race-by-race chase.</div>` : ''}
+    <div class="rules-card">
+      <p><b>Rookie points are separate from race points.</b> They are a special score for this award only and do not count toward the championship standings.</p>
+      <p><b>How it works:</b> in each race the best rookie scores <b>${sc.rank[0]}</b>, the next <b>${sc.rank[1]}</b>, then ${sc.rank.slice(2, -1).map(b => `<b>${b}</b>`).join(', ')} and <b>${sc.rank[sc.rank.length - 1]}</b> for ${ord(sc.rank.length - 1)}.
+        Bonuses stack on top: <b>+${sc.win}</b> for winning the race, <b>+${sc.top5}</b> for a top 5 finish and <b>+${sc.pole}</b> for pole. A rookie who misses a race scores 0.</p>
+      <p style="margin-bottom:0"><b>Eligibility:</b> at least ${ch.required} of ${aw.seasonLen} races. <b>Ties:</b> most wins, then most races as the top rookie, then best average finish.</p>
+    </div>
+    <div class="hist-h">ROOKIE STANDINGS</div>
+    <div class="drivers-wrap" style="margin-bottom:26px"><table class="drivers-table"><thead><tr><th>#</th><th>Rookie</th><th>Rookie pts</th><th>Behind</th><th>Races</th><th>Top rookie</th><th>Wins</th><th>Top 5s</th><th>Poles</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="hist-h">POINTS BY RACE</div>
+    <div class="drivers-wrap" style="margin-bottom:26px"><table class="drivers-table"><thead><tr><th>Rookie</th>${cols}<th>Total</th></tr></thead><tbody>${grid}</tbody></table></div>`);
+}
+
 function renderRules(){
   setIntro('');
-  const dc = L.cfg.dash, rps = L.cfg.racesPerSeason;
+  const cs = L.current, dc = cs ? cs.dashCfg : L.cfg.dash, rps = cs ? cs.length : L.cfg.racesPerSeason;
   const places = dc.base.length, startWk = Math.max(1, rps - dc.finalRaces + 1);
   const posRows = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(p => `<tr><td>${ordinal(p)}</td><td>${36 - p} pts</td></tr>`).join('');
   const bonus = [['Race winner', 3], ['Pole sitter', 2], ['Leading the most laps', 2], ['Driver with the fastest lap', 1], ['Leading one or more laps', 1]]
@@ -2294,13 +2730,25 @@ function renderRules(){
       <h3>FINAL PAYOUT</h3>
       <p><b>(Base payout &minus; % deduction) + share of the Clean Bonus Pool.</b> Cleanliness ranks go to the driver with the fewest total incident points; ties are broken by the better standing.</p>
       <p class="dim" style="margin-top:10px">Example: a 1st-place driver has a $${fmt(exBase)} base payout and collects ${exPct} incident points over the ${dc.finalRaces} Dash races. They lose ${exPct}% ($${fmt(exDed)}) and keep $${fmt(+(exBase - exDed).toFixed(2))} before their clean bonus, and that $${fmt(exDed)} goes into the Clean Bonus Pool.</p>`;
+  const nav = [['points', 'Points'], ['champ', 'Championship'], ['rookie', 'Rookie of the Year'], ...(dc.enabled ? [['dash', 'Dash For Cash']] : []), ...RULE_GROUPS.map(g => [g.id, g.title.charAt(0) + g.title.slice(1).toLowerCase().replace(/ & /g, ' & ')])]
+    .map(([id, label]) => `<button class="rules-jump" onclick="document.getElementById('rg-${id}').scrollIntoView({ behavior: 'smooth', block: 'start' })">${label}</button>`).join('');
   setApp(`
     ${viewToggle('rules')}
     <div class="dash-wrap rules-page">
       <div class="list-header"><h1>League Rules</h1></div>
-      <p class="dash-sub">How points are scored every race, and how the Dash For Cash tournament works.</p>
+      <p class="dash-sub">The DV8 Racing League rulebook, revised ${RULEBOOK_REVISED}. Points, the championship, ${dc.enabled ? 'the Dash For Cash, ' : ''}and the driver rules in one place.</p>
 
-      <div class="hist-h">GENERAL POINTS FORMAT</div>
+      <div class="totals-grid">
+        <div class="tot"><div class="n">18+</div><div class="l">Minimum age</div></div>
+        <div class="tot"><div class="n">1250–4500</div><div class="l">iRating to join</div></div>
+        <div class="tot"><div class="n">35</div><div class="l">Max cars per race</div></div>
+        <div class="tot"><div class="n">2</div><div class="l">LPFs per season</div></div>
+        <div class="tot"><div class="n">17x / 25x</div><div class="l">Drive-through / DQ</div></div>
+        <div class="tot"><div class="n">${rps}</div><div class="l">Races per season</div></div>
+      </div>
+      <div class="rules-jumps">${nav}</div>
+
+      <details class="rules-group" id="rg-points" open><summary class="hist-h">GENERAL POINTS FORMAT</summary>
       <div class="rules-card">
         <p>Upon completion of a race, points are tallied as follows. The <b>1st place</b> driver receives <b>35 points</b>, and each finishing position below that receives <b>one less point</b>
           (2nd place receives 34 points, 3rd receives 33 points, and so on).</p>
@@ -2313,10 +2761,37 @@ function renderRules(){
             <table class="mini-table">${bonus}</table>
             <p class="dim" style="margin-top:6px">Bonuses stack: a driver who wins from pole, leads the most laps and sets the fastest lap earns 35 + 3 + 2 + 2 + 1 + 1 = 44 points.</p></div>
         </div>
-      </div>
+        <h3>LPF (LAST PLACE FINISH)</h3>
+        <p>Every driver gets <b>two LPFs</b> to use during the season when they can’t make a race. A driver who uses an LPF receives last-place finish points for that race.</p>
+        <p>The driver <b>must post</b> that they want to use an available LPF in the <b>“LPF Request” Discord channel before the race lobby opens</b>. Requests posted after the lobby opens are <b>not approved</b> and the driver gets <b>0 points</b> for that race. No exceptions.</p>
+      </div></details>
 
-      <div class="hist-h">THE DASH FOR CASH &mdash; FORMAT &amp; RULES</div>
-      <div class="rules-card">${dash}</div>
+      <details class="rules-group" id="rg-champ" open><summary class="hist-h">CHAMPIONSHIP &amp; TIE-BREAKERS</summary>
+      <div class="rules-card">
+        <p>The driver with the <b>most points after ${rps} races</b> in a season is the <b>League Champion</b>.</p>
+        <h3>IF THERE IS A POINTS TIE AFTER THE FINAL RACE</h3>
+        <div class="rule-item"><div class="ri-t">1st tie-breaker</div><div class="ri-d">The driver with the <b>most wins</b> during the season is declared the winner.</div></div>
+        <div class="rule-item"><div class="ri-t">Next tie-breakers</div><div class="ri-d">The driver with the most <b>2nd place</b> finishes during the season, then <b>3rd place</b> finishes, and so on.</div></div>
+      </div></details>
+
+      <details class="rules-group" id="rg-rookie" open><summary class="hist-h">ROOKIE OF THE YEAR</summary>
+      <div class="rules-card">
+        <p>The <b>Rookie of the Year</b> goes to the first-year driver with the most <b>rookie points</b>. In every race, only the rookies are ranked against each other. Rookie points are separate from race points and do not count toward the championship standings.</p>
+        <div class="rules-cols">
+          <div><h3>RACE POINTS (RANKED AMONG ROOKIES)</h3>
+            <table class="mini-table">${ROOKIE_SCORING.rank.map((p, i) => `<tr><td>${i === 0 ? 'Best rookie' : i < ROOKIE_SCORING.rank.length - 1 ? ordinal(i + 1) + ' best' : ordinal(i + 1) + ' best and below'}</td><td>${p} pts</td></tr>`).join('')}</table></div>
+          <div><h3>BONUSES (THEY STACK)</h3>
+            <table class="mini-table"><tr><td>Wins the race</td><td>+${ROOKIE_SCORING.win}</td></tr><tr><td>Top 5 finish overall</td><td>+${ROOKIE_SCORING.top5}</td></tr><tr><td>Pole sitter</td><td>+${ROOKIE_SCORING.pole}</td></tr></table>
+            <p class="dim" style="margin-top:6px">A rookie who misses a race scores 0 for it.</p></div>
+        </div>
+        <h3>ELIGIBILITY &amp; TIE-BREAKERS</h3>
+        <div class="rule-item"><div class="ri-t">Eligibility</div><div class="ri-d">A rookie must race in at least <b>${L.cfg.awards.rookieMinRaces} of the ${rps} races</b> and have no earlier racing history in the league.</div></div>
+        <div class="rule-item"><div class="ri-t">Tie-breakers</div><div class="ri-d">Most wins, then the most races finishing as the top rookie, then the best average finish.</div></div>
+      </div></details>
+
+      ${dc.enabled ? `<details class="rules-group" id="rg-dash" open><summary class="hist-h">THE DASH FOR CASH &mdash; FORMAT &amp; RULES</summary>
+      <div class="rules-card">${dash}</div></details>` : ''}
+${RULE_GROUPS.map(ruleGroupHTML).join('')}
     </div>`);
 }
 
@@ -2339,9 +2814,11 @@ function route(){
     case 'teams':       return renderTeams(window.__lastTeamSort);
     case 'team':        return renderTeamDetail(m[2]);
     case 'teamhistory': return renderTeamHistory(m[2]);
-    case 'dash':        return renderDash(m[2]);
-    case 'dashdriver':  return renderDash(undefined, m[2]);
+    case 'dash':        { const ts = m[2] ? L.seasonById[m[2]] : L.current; if (!ts || !ts.dashCfg.enabled){ go(HOME); return; } return renderDash(m[2]); }
+    case 'dashdriver':  if (!dashOn()){ go(HOME); return; } return renderDash(undefined, m[2]);
     case 'rules':       return renderRules();
+    case 'rookies':     return renderRookies();
+    case 'history':     return renderHistory(m[2]);
     case 'home':        return renderHome();
     default:            return renderHome();
   }
